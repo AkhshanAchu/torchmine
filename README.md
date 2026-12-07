@@ -45,7 +45,6 @@ Full documentation lives in [`docs/`](docs/): [training](docs/training.md), [che
 
 ## Contents
 
-1. [Philosophy](#philosophy)
 2. [Training](#training)
 3. [Checks (before training)](#checks)
 4. [Inspection (after training)](#inspection)
@@ -54,16 +53,6 @@ Full documentation lives in [`docs/`](docs/): [training](docs/training.md), [che
 7. [Visualization and reports](#visualization-and-reports)
 8. [Utilities](#utilities)
 9. [Run folder layout](#run-folder-layout)
-
----
-
-## Philosophy
-
-- **Torch in, torch out.** Inputs are `nn.Module`, `Optimizer`, `Dataset`, `DataLoader`, tensors and plain callables. Outputs are the same, or plain dicts and dataclasses.
-- **No base classes required.** You never subclass anything from torchmine to use it.
-- **Every helper is standalone.** `tm.grad_check(model, batch, loss_fn)` works without a `Trainer`.
-- **Visible magic.** Anything automatic (batch size, transforms, loss suggestion) prints what it chose and why, and returns real torch objects you can edit.
-- **Warnings tell you the fix.** Not just "GPU idle", but "GPU idle 40% of the time. Try `num_workers=8, pin_memory=True`."
 
 ---
 
@@ -310,6 +299,4 @@ runs/2026-12-07_1704_resnet18/
 
 ---
 
-## License
-
-MIT
+Made with ❤️ by NiceGuy
