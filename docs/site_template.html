@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>torchmine docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a library reference, calm and exact
+   IDEA a printed API reference: a sky-blue masthead, a ruled index down the left margin
+   PICTURE the code itself, set large on deep ink panels with a live sample run
+   COLOUR white ground, ink #10223a, sky #4fb3e8 masthead, orange #ff7a1a for the current place
+   TYPE Outfit 600 for headings + Inter for text, JetBrains Mono for code
+   LAYOUT laptop: sticky index left, 760px reading column; phone: masthead, Contents drawer, column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--soft:light-dark(#4a5d75,#a5b6ca);--rule:light-dark(#dfe7f0,#1f3149);--side:light-dark(#f5f9fd,#0e1c2f);--sky:#4fb3e8;--sky-ink:#0b2238;--acc:light-dark(#d95a00,#ff8c3a);--inl:light-dark(#eef4fa,#15263c);--code:light-dark(#10223a,#08111d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:16px;padding:0 max(2vw,16px);background:var(--sky);color:var(--sky-ink)}
+.brand{font:600 22px/1 Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.ver{font-size:13px;font-weight:600;background:rgba(255,255,255,.55);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.search{margin-left:auto;width:min(320px,48vw)}
+.search input{width:100%;height:40px;font:16px Inter,sans-serif;padding:0 12px;border-radius:8px;border:1px solid rgba(11,34,56,.25);background:#fff;color:#10223a}
+.search input:focus{outline:3px solid var(--sky-ink);outline-offset:1px}
+#toggle{display:none;height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(11,34,56,.35);background:rgba(255,255,255,.6);font:600 15px Inter,sans-serif;color:var(--sky-ink);cursor:pointer}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr)}
+nav{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;background:var(--side);border-right:1px solid var(--rule);padding:18px 12px 40px}
+.grp{margin-bottom:14px}
+nav a{display:block;text-decoration:none;border-radius:6px;padding:4px 10px;font-size:14px;color:var(--soft);border-left:3px solid transparent}
+nav a:hover{background:var(--inl);color:var(--ink)}
+nav a:focus-visible{outline:2px solid var(--acc)}
+nav a.gt{font:600 16px Outfit,sans-serif;color:var(--ink);padding:6px 10px}
+nav a.l3{padding-left:24px;font-size:13.5px}
+nav a.on{color:var(--ink);font-weight:600;border-left-color:var(--acc);background:var(--inl)}
+nav .empty{display:none;padding:8px 10px;font-size:14px;color:var(--soft)}
+main{padding:28px max(4vw,16px) 120px;max-width:860px}
+section{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:36px}
+h1,h2,h3{font-family:Outfit,sans-serif;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,48px);font-weight:600;margin:12px 0 14px}
+h2{font-size:28px;font-weight:600;margin:48px 0 10px;padding-top:18px;border-top:1px solid var(--rule)}
+h3{font-size:19px;font-weight:600;margin:30px 0 8px;overflow-wrap:anywhere}
+h2 code,h3 code{font-size:.82em}
+.lede{font-size:19px;color:var(--soft);max-width:60ch;margin:0 0 8px}
+p,li{max-width:70ch}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--inl);padding:1px 5px;border-radius:4px}
+.code{position:relative;margin:14px 0 20px}
+pre{margin:0;overflow-x:auto;background:var(--code);color:#e6eef7;border-radius:10px;padding:16px 18px;border:1px solid var(--rule)}
+pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
+pre.term{background:light-dark(#f3f6f9,#0d1828);color:var(--ink)}
+.copy{position:absolute;top:8px;right:8px;height:32px;padding:0 10px;border-radius:6px;border:1px solid rgba(230,238,247,.3);background:rgba(16,34,58,.85);color:#e6eef7;font:500 13px Inter,sans-serif;cursor:pointer;opacity:.75}
+.copy:hover,.copy:focus-visible{opacity:1}
+pre.term+.copy{background:var(--bg);color:var(--ink);border-color:var(--rule)}
+.k,.kn,.kd,.kc,.ow{color:#ff9f5a}
+.s,.s1,.s2,.sd,.sa,.si,.se{color:#9fe3a8}
+.c,.c1,.cm,.ch{color:#8ea3bb;font-style:italic}
+.mi,.mf,.mh{color:#ffd479}
+.nf,.nc,.fm{color:#7cc8f5}
+.nb,.bp{color:#c9a7ff}
+.nd{color:#ffb3d1}
+.scroll{overflow-x:auto;margin:14px 0 20px}
+table{border-collapse:collapse;font-size:14.5px;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td code{font-size:13px}
+.note{font-size:14px;color:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:#4a5d75;margin-top:6px}
+#nomatch{display:none}
+@media(max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+#toggle{display:block}
+nav{position:fixed;top:60px;left:0;right:0;height:auto;max-height:calc(100vh - 60px);z-index:15;display:none;box-shadow:0 12px 24px rgba(0,0,0,.2)}
+body.open nav{display:block}
+main{max-width:none}
+}
+@media(max-width:600px){
+.ver{display:none}
+.search{width:auto;flex:1}
+h2{font-size:24px}
+table{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#start">torchmine</a><span class="ver">v0.1.0</span>
+<div class="search"><input id="q" type="search" placeholder="Search functions  ( / )" aria-label="Search functions" autocomplete="off"></div>
+<button id="toggle" aria-expanded="false" aria-controls="side">Contents</button>
+</header>
+<div class="wrap">
+<nav id="side" aria-label="Functions">{{NAV}}<p class="empty" id="nomatch">No matching functions.</p></nav>
+<main id="main">
+{{CONTENT}}
+</main>
+</div>
+<script>
+{
+const nav=document.getElementById('side');
+const q=document.getElementById('q');
+const tog=document.getElementById('toggle');
+const links=[...nav.querySelectorAll('a[href^="#"]')];
+const byId=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const setOpen=v=>{document.body.classList.toggle('open',v);tog.setAttribute('aria-expanded',String(v))};
+tog.addEventListener('click',()=>setOpen(!document.body.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+const filter=()=>{
+  const t=q.value.trim().toLowerCase();let any=false;
+  for(const g of nav.querySelectorAll('.grp')){
+    const gt=g.querySelector('.gt');const gm=gt.textContent.toLowerCase().includes(t);let hit=false;
+    for(const a of g.querySelectorAll('a:not(.gt)')){const m=!t||gm||a.textContent.toLowerCase().includes(t);a.style.display=m?'':'none';hit=hit||m}
+    g.style.display=(!t||hit||gm)?'':'none';any=any||hit||gm||!t;
+  }
+  document.getElementById('nomatch').style.display=any?'none':'block';
+  if(t&&window.matchMedia('(max-width:900px)').matches)setOpen(true);
+};
+q.addEventListener('input',filter);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=links.find(l=>l.style.display!=='none'&&!l.classList.contains('gt'));if(a){location.hash=a.getAttribute('href');setOpen(false);q.blur()}}if(e.key==='Escape'){q.value='';filter();q.blur()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+let cur=null;
+const mark=id=>{
+  const a=byId.get(id);if(!a||a===cur)return;
+  if(cur)cur.classList.remove('on');a.classList.add('on');cur=a;
+  const top=a.offsetTop-nav.offsetTop,h=nav.clientHeight;
+  if(top<nav.scrollTop+40||top>nav.scrollTop+h-60)nav.scrollTop=top-h/3;
+};
+const heads=[...document.querySelectorAll('main h2[id],main h3[id],main section[id]')];
+const spy=new IntersectionObserver(es=>{
+  const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+  if(vis.length)mark(vis[0].target.id);
+},{rootMargin:'-64px 0px -70% 0px'});
+heads.forEach(h=>spy.observe(h));
+for(const pre of document.querySelectorAll('.code pre')){
+  const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copied'}
+    catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+    setTimeout(()=>{b.textContent='Copy'},1600);
+  });
+  pre.after(b);
+}
+}
+</script>
+</body>
+</html>
