@@ -39,7 +39,7 @@ pytest -q            # CPU-only, < 2 minutes
 ruff check . && ruff format --check .
 ```
 
-Full documentation lives in [`docs/`](docs/): [training](docs/training.md), [checks](docs/checks.md), [inspection](docs/inspection.md), [data](docs/data.md), [losses](docs/losses.md), [activations](docs/activations.md), [visualization](docs/visualization.md), [utilities](docs/utilities.md), [FAQ](docs/faq.md). Runnable examples (CPU, synthetic data, under a minute each) are in [`examples/`](examples/).
+Full documentation lives in [`docs/`](https://github.com/AkhshanAchu/torchmine/tree/main/docs/): [training](https://github.com/AkhshanAchu/torchmine/blob/main/docs/training.md), [checks](https://github.com/AkhshanAchu/torchmine/blob/main/docs/checks.md), [inspection](https://github.com/AkhshanAchu/torchmine/blob/main/docs/inspection.md), [data](https://github.com/AkhshanAchu/torchmine/blob/main/docs/data.md), [losses](https://github.com/AkhshanAchu/torchmine/blob/main/docs/losses.md), [activations](https://github.com/AkhshanAchu/torchmine/blob/main/docs/activations.md), [visualization](https://github.com/AkhshanAchu/torchmine/blob/main/docs/visualization.md), [utilities](https://github.com/AkhshanAchu/torchmine/blob/main/docs/utilities.md), [FAQ](https://github.com/AkhshanAchu/torchmine/blob/main/docs/faq.md). Runnable examples (CPU, synthetic data, under a minute each) are in [`examples/`](https://github.com/AkhshanAchu/torchmine/tree/main/examples/).
 
 ---
 
