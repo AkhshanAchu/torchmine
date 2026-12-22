@@ -2,6 +2,8 @@
 
 **A supporter for plain PyTorch training. Not a framework.**
 
+📖 **Documentation: [akhshanachu.github.io/torchmine](https://akhshanachu.github.io/torchmine/)**
+
 You write normal PyTorch: your own `nn.Module`, any `torch.optim` optimizer, any loss, any `DataLoader`. torchmine stands next to it and checks, tracks, plots and warns. Every feature is a standalone function, so you can use one piece without adopting the rest.
 
 ```python
@@ -39,7 +41,7 @@ pytest -q            # CPU-only, < 2 minutes
 ruff check . && ruff format --check .
 ```
 
-Full documentation lives in [`docs/`](https://github.com/AkhshanAchu/torchmine/tree/main/docs/): [training](https://github.com/AkhshanAchu/torchmine/blob/main/docs/training.md), [checks](https://github.com/AkhshanAchu/torchmine/blob/main/docs/checks.md), [inspection](https://github.com/AkhshanAchu/torchmine/blob/main/docs/inspection.md), [data](https://github.com/AkhshanAchu/torchmine/blob/main/docs/data.md), [losses](https://github.com/AkhshanAchu/torchmine/blob/main/docs/losses.md), [activations](https://github.com/AkhshanAchu/torchmine/blob/main/docs/activations.md), [visualization](https://github.com/AkhshanAchu/torchmine/blob/main/docs/visualization.md), [utilities](https://github.com/AkhshanAchu/torchmine/blob/main/docs/utilities.md), [FAQ](https://github.com/AkhshanAchu/torchmine/blob/main/docs/faq.md). Runnable examples (CPU, synthetic data, under a minute each) are in [`examples/`](https://github.com/AkhshanAchu/torchmine/tree/main/examples/).
+Full documentation is hosted at **[akhshanachu.github.io/torchmine](https://akhshanachu.github.io/torchmine/)**; the Markdown sources live in [`docs/`](https://github.com/AkhshanAchu/torchmine/tree/main/docs/): [training](https://github.com/AkhshanAchu/torchmine/blob/main/docs/training.md), [checks](https://github.com/AkhshanAchu/torchmine/blob/main/docs/checks.md), [inspection](https://github.com/AkhshanAchu/torchmine/blob/main/docs/inspection.md), [data](https://github.com/AkhshanAchu/torchmine/blob/main/docs/data.md), [losses](https://github.com/AkhshanAchu/torchmine/blob/main/docs/losses.md), [activations](https://github.com/AkhshanAchu/torchmine/blob/main/docs/activations.md), [visualization](https://github.com/AkhshanAchu/torchmine/blob/main/docs/visualization.md), [utilities](https://github.com/AkhshanAchu/torchmine/blob/main/docs/utilities.md), [FAQ](https://github.com/AkhshanAchu/torchmine/blob/main/docs/faq.md). Runnable examples (CPU, synthetic data, under a minute each) are in [`examples/`](https://github.com/AkhshanAchu/torchmine/tree/main/examples/).
 
 ---
 
