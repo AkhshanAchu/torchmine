@@ -24,6 +24,7 @@ dependencies = ["torch>=2.1", "numpy", "tqdm"]
 
 [project.urls]
 Homepage = "https://github.com/AkhshanAchu/torchmine"
+Documentation = "https://akhshanachu.github.io/torchmine/"
 Repository = "https://github.com/AkhshanAchu/torchmine"
 Issues = "https://github.com/AkhshanAchu/torchmine/issues"
 
