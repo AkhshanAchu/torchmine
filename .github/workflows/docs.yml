@@ -1,11 +1,14 @@
 name: Docs
 
+# Publishes the committed docs/site/index.html as-is. It is not rebuilt here:
+# build_site.py embeds figures from the local, git-ignored runs/ folder, so a
+# rebuild on CI would drop them. Rebuild locally, commit, and push instead.
+
 on:
   push:
     branches: [main]
     paths:
-      - "docs/**"
-      - "README.md"
+      - "docs/site/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -19,28 +22,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Build docs site
-        run: |
-          pip install markdown pygments
-          python docs/build_site.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/site
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/site
       - id: deployment
         uses: actions/deploy-pages@v4
