@@ -92,25 +92,18 @@ table{font-size:13px}
 </head>
 <body>
 <header>
-<a class="brand" href="#start">torchmine</a><span class="ver">v0.1.0</span>
+<a class="brand" href="#start">torchmine</a><span class="ver">v0.2.0</span>
 <div class="search"><input id="q" type="search" placeholder="Search functions  ( / )" aria-label="Search functions" autocomplete="off"></div>
 <button id="toggle" aria-expanded="false" aria-controls="side">Contents</button>
 </header>
 <div class="wrap">
-<nav id="side" aria-label="Functions"><div class="grp"><a class="gt" href="#start">Getting started</a><a href="#start-overview" class="l2">Overview</a><a href="#start-install" class="l2">Install</a><a href="#start-sample-train-a-classifier" class="l2">Sample: train a classifier</a><a href="#start-what-it-prints" class="l3">What it prints</a><a href="#start-run-folder-layout" class="l2">Run folder layout</a></div><div class="grp"><a class="gt" href="#training">Training</a><a href="#training-trainer" class="l2">Trainer</a><a href="#training-methods" class="l2">Methods</a><a href="#training-fit" class="l3">fit</a><a href="#training-fit-dataset" class="l3">fit_dataset</a><a href="#training-evaluate" class="l3">evaluate</a><a href="#training-test" class="l3">test</a><a href="#training-predict" class="l3">predict</a><a href="#training-lr-find" class="l3">lr_find</a><a href="#training-save-load" class="l3">save / load</a><a href="#training-attributes" class="l3">Attributes</a><a href="#training-history" class="l3">History</a><a href="#training-tracker" class="l2">Tracker</a><a href="#training-callbacks" class="l2">Callbacks</a><a href="#training-schedulers" class="l2">Schedulers</a><a href="#training-plot-lr" class="l3">plot_lr</a><a href="#training-extras" class="l2">Extras</a><a href="#training-nan-guard" class="l3">NaN guard</a><a href="#training-ema" class="l3">EMA</a><a href="#training-checkpoints" class="l2">Checkpoints</a><a href="#training-metrics" class="l2">Metrics</a><a href="#training-loggers-and-dashboard" class="l2">Loggers and dashboard</a></div><div class="grp"><a class="gt" href="#checks">Checks</a><a href="#checks-doctor" class="l2">doctor</a><a href="#checks-smoke-test" class="l2">smoke_test</a><a href="#checks-overfit-one-batch" class="l2">overfit_one_batch</a><a href="#checks-grad-check" class="l2">grad_check</a><a href="#checks-check-init" class="l2">check_init</a><a href="#checks-check-leakage" class="l2">check_leakage</a><a href="#checks-loader-speed" class="l2">loader_speed</a><a href="#checks-find-batch-size" class="l2">find_batch_size</a><a href="#checks-summary" class="l2">summary</a></div><div class="grp"><a class="gt" href="#inspection">Inspection</a><a href="#inspection-inspect" class="l2">inspect</a><a href="#inspection-weight-stats" class="l2">weight_stats</a><a href="#inspection-update-ratio" class="l2">update_ratio</a><a href="#inspection-dead-neurons" class="l2">dead_neurons</a><a href="#inspection-spectral" class="l2">spectral</a><a href="#inspection-overfit-report" class="l2">overfit_report</a><a href="#inspection-calibration" class="l2">calibration</a><a href="#inspection-temperature-scale" class="l3">temperature_scale</a><a href="#inspection-gradcam-gradcam-overlay" class="l2">gradcam / gradcam_overlay</a><a href="#inspection-embeddings" class="l2">embeddings</a><a href="#inspection-evaluate" class="l2">evaluate</a></div><div class="grp"><a class="gt" href="#data">Data</a><a href="#data-imagefolder" class="l2">ImageFolder</a><a href="#data-split" class="l2">split</a><a href="#data-describe" class="l2">describe</a><a href="#data-suggest-transforms" class="l2">suggest_transforms</a><a href="#data-imbalance" class="l2">Imbalance</a><a href="#data-text" class="l2">Text</a><a href="#data-simpletokenizer" class="l3">SimpleTokenizer</a><a href="#data-text-loader" class="l3">text_loader</a></div><div class="grp"><a class="gt" href="#losses">Losses</a><a href="#losses-class-imbalance-and-hard-examples" class="l2">Class imbalance and hard examples</a><a href="#losses-focalloss" class="l3">FocalLoss</a><a href="#losses-classbalancedloss" class="l3">ClassBalancedLoss</a><a href="#losses-ldamloss" class="l3">LDAMLoss</a><a href="#losses-polyloss" class="l3">PolyLoss</a><a href="#losses-asymmetricloss" class="l3">AsymmetricLoss</a><a href="#losses-segmentation" class="l2">Segmentation</a><a href="#losses-diceloss" class="l3">DiceLoss</a><a href="#losses-tverskyloss" class="l3">TverskyLoss</a><a href="#losses-focaltverskyloss" class="l3">FocalTverskyLoss</a><a href="#losses-lovaszsoftmaxloss" class="l3">LovaszSoftmaxLoss</a><a href="#losses-diceceloss" class="l3">DiceCELoss</a><a href="#losses-noisy-labels" class="l2">Noisy labels</a><a href="#losses-symmetricceloss" class="l3">SymmetricCELoss</a><a href="#losses-generalizedceloss" class="l3">GeneralizedCELoss</a><a href="#losses-contrastive-and-metric-learning" class="l2">Contrastive and metric learning</a><a href="#losses-supconloss" class="l3">SupConLoss</a><a href="#losses-infonceloss" class="l3">InfoNCELoss</a><a href="#losses-sigmoidcontrastiveloss" class="l3">SigmoidContrastiveLoss</a><a href="#losses-arcface-cosface" class="l3">ArcFace / CosFace</a><a href="#losses-verifying" class="l2">Verifying</a></div><div class="grp"><a class="gt" href="#activations">Activations</a><a href="#activations-gated-ffn-blocks-swiglu-geglu-reglu" class="l2">Gated FFN blocks: SwiGLU, GeGLU, ReGLU</a><a href="#activations-squaredrelu" class="l2">SquaredReLU</a><a href="#activations-starrelu" class="l2">StarReLU</a><a href="#activations-snake" class="l2">Snake</a></div><div class="grp"><a class="gt" href="#visualization">Visualization</a><a href="#visualization-style" class="l2">Style</a><a href="#visualization-plot-functions" class="l2">Plot functions</a><a href="#visualization-tensorboard" class="l2">TensorBoard</a><a href="#visualization-report" class="l2">report</a><a href="#visualization-compare" class="l2">compare</a></div><div class="grp"><a class="gt" href="#utilities">Utilities</a><a href="#utilities-seed-everything" class="l2">seed_everything</a><a href="#utilities-get-device-to-device" class="l2">get_device / to_device</a><a href="#utilities-batch-helpers" class="l2">Batch helpers</a><a href="#utilities-parameters" class="l2">Parameters</a><a href="#utilities-gpu-status" class="l2">gpu_status</a><a href="#utilities-notify" class="l2">notify</a><a href="#utilities-verbosity" class="l2">Verbosity</a><a href="#utilities-run-folders" class="l2">Run folders</a><a href="#utilities-optional-dependencies" class="l2">Optional dependencies</a></div><div class="grp"><a class="gt" href="#faq">FAQ</a></div><p class="empty" id="nomatch">No matching functions.</p></nav>
+<nav id="side" aria-label="Functions"><div class="grp"><a class="gt" href="#start">Getting started</a><a href="#start-overview" class="l2">Overview</a><a href="#start-install" class="l2">Install</a><a href="#start-sample-train-a-classifier" class="l2">Sample: train a classifier</a><a href="#start-what-it-prints" class="l3">What it prints</a><a href="#start-run-folder-layout" class="l2">Run folder layout</a></div><div class="grp"><a class="gt" href="#training">Training</a><a href="#training-trainer" class="l2">Trainer</a><a href="#training-methods" class="l2">Methods</a><a href="#training-fit" class="l3">fit</a><a href="#training-fit-dataset" class="l3">fit_dataset</a><a href="#training-evaluate" class="l3">evaluate</a><a href="#training-test" class="l3">test</a><a href="#training-predict" class="l3">predict</a><a href="#training-lr-find" class="l3">lr_find</a><a href="#training-save-load" class="l3">save / load</a><a href="#training-attributes" class="l3">Attributes</a><a href="#training-history" class="l3">History</a><a href="#training-tracker" class="l2">Tracker</a><a href="#training-callbacks" class="l2">Callbacks</a><a href="#training-schedulers" class="l2">Schedulers</a><a href="#training-plot-lr" class="l3">plot_lr</a><a href="#training-extras" class="l2">Extras</a><a href="#training-nan-guard" class="l3">NaN guard</a><a href="#training-ema" class="l3">EMA</a><a href="#training-checkpoints" class="l2">Checkpoints</a><a href="#training-metrics" class="l2">Metrics</a><a href="#training-loggers-and-dashboard" class="l2">Loggers and dashboard</a></div><div class="grp"><a class="gt" href="#checks">Checks</a><a href="#checks-doctor" class="l2">doctor</a><a href="#checks-smoke-test" class="l2">smoke_test</a><a href="#checks-overfit-one-batch" class="l2">overfit_one_batch</a><a href="#checks-grad-check" class="l2">grad_check</a><a href="#checks-check-init" class="l2">check_init</a><a href="#checks-check-leakage" class="l2">check_leakage</a><a href="#checks-loader-speed" class="l2">loader_speed</a><a href="#checks-find-batch-size" class="l2">find_batch_size</a><a href="#checks-summary" class="l2">summary</a></div><div class="grp"><a class="gt" href="#inspection">Inspection</a><a href="#inspection-inspect" class="l2">inspect</a><a href="#inspection-weight-stats" class="l2">weight_stats</a><a href="#inspection-update-ratio" class="l2">update_ratio</a><a href="#inspection-dead-neurons" class="l2">dead_neurons</a><a href="#inspection-spectral" class="l2">spectral</a><a href="#inspection-overfit-report" class="l2">overfit_report</a><a href="#inspection-calibration" class="l2">calibration</a><a href="#inspection-temperature-scale" class="l3">temperature_scale</a><a href="#inspection-gradcam-gradcam-overlay" class="l2">gradcam / gradcam_overlay</a><a href="#inspection-embeddings" class="l2">embeddings</a><a href="#inspection-evaluate" class="l2">evaluate</a></div><div class="grp"><a class="gt" href="#data">Data</a><a href="#data-imagefolder" class="l2">ImageFolder</a><a href="#data-split" class="l2">split</a><a href="#data-describe" class="l2">describe</a><a href="#data-suggest-transforms" class="l2">suggest_transforms</a><a href="#data-imbalance" class="l2">Imbalance</a><a href="#data-text" class="l2">Text</a><a href="#data-simpletokenizer" class="l3">SimpleTokenizer</a><a href="#data-text-loader" class="l3">text_loader</a></div><div class="grp"><a class="gt" href="#losses">Losses</a><a href="#losses-class-imbalance-and-hard-examples" class="l2">Class imbalance and hard examples</a><a href="#losses-focalloss" class="l3">FocalLoss</a><a href="#losses-classbalancedloss" class="l3">ClassBalancedLoss</a><a href="#losses-ldamloss" class="l3">LDAMLoss</a><a href="#losses-polyloss" class="l3">PolyLoss</a><a href="#losses-asymmetricloss" class="l3">AsymmetricLoss</a><a href="#losses-segmentation" class="l2">Segmentation</a><a href="#losses-diceloss" class="l3">DiceLoss</a><a href="#losses-tverskyloss" class="l3">TverskyLoss</a><a href="#losses-focaltverskyloss" class="l3">FocalTverskyLoss</a><a href="#losses-lovaszsoftmaxloss" class="l3">LovaszSoftmaxLoss</a><a href="#losses-diceceloss" class="l3">DiceCELoss</a><a href="#losses-noisy-labels" class="l2">Noisy labels</a><a href="#losses-symmetricceloss" class="l3">SymmetricCELoss</a><a href="#losses-generalizedceloss" class="l3">GeneralizedCELoss</a><a href="#losses-contrastive-and-metric-learning" class="l2">Contrastive and metric learning</a><a href="#losses-supconloss" class="l3">SupConLoss</a><a href="#losses-infonceloss" class="l3">InfoNCELoss</a><a href="#losses-sigmoidcontrastiveloss" class="l3">SigmoidContrastiveLoss</a><a href="#losses-arcface-cosface" class="l3">ArcFace / CosFace</a><a href="#losses-verifying" class="l2">Verifying</a></div><div class="grp"><a class="gt" href="#activations">Activations</a><a href="#activations-gated-ffn-blocks-swiglu-geglu-reglu" class="l2">Gated FFN blocks: SwiGLU, GeGLU, ReGLU</a><a href="#activations-squaredrelu" class="l2">SquaredReLU</a><a href="#activations-starrelu" class="l2">StarReLU</a><a href="#activations-snake" class="l2">Snake</a><a href="#activations-learnable-activations" class="l2">Learnable activations</a><a href="#activations-splineactivation" class="l3">SplineActivation</a><a href="#activations-rationalactivation" class="l3">RationalActivation</a></div><div class="grp"><a class="gt" href="#layers">Layers</a><a href="#layers-kolmogorov-arnold-networks" class="l2">Kolmogorov–Arnold networks</a><a href="#layers-kanlinear" class="l3">KANLinear</a><a href="#layers-kan" class="l3">KAN</a><a href="#layers-chebykanlinear-legendrekanlinear" class="l3">ChebyKANLinear, LegendreKANLinear</a><a href="#layers-wavkanlinear" class="l3">WavKANLinear</a><a href="#layers-efficient-and-structured-convolutions" class="l2">Efficient and structured convolutions</a><a href="#layers-depthwiseseparableconv2d" class="l3">DepthwiseSeparableConv2d</a><a href="#layers-wsconv2d" class="l3">WSConv2d</a><a href="#layers-mixconv2d" class="l3">MixConv2d</a><a href="#layers-largekernelconv2d" class="l3">LargeKernelConv2d</a><a href="#layers-ghostconv2d" class="l3">GhostConv2d</a><a href="#layers-partialconv2d" class="l3">PartialConv2d</a><a href="#layers-octaveconv2d" class="l3">OctaveConv2d</a><a href="#layers-difference-convolutions" class="l2">Difference convolutions</a><a href="#layers-cdconv2d" class="l3">CDConv2d</a><a href="#layers-pixeldifferenceconv2d" class="l3">PixelDifferenceConv2d</a><a href="#layers-reparameterizable-blocks" class="l2">Reparameterizable blocks</a><a href="#layers-repvggblock" class="l3">RepVGGBlock</a><a href="#layers-dynamic-convolutions" class="l2">Dynamic convolutions</a><a href="#layers-condconv2d" class="l3">CondConv2d</a><a href="#layers-dynamicconv2d" class="l3">DynamicConv2d</a><a href="#layers-odconv2d" class="l3">ODConv2d</a><a href="#layers-involution2d" class="l3">Involution2d</a><a href="#layers-deformconv2d-deform-conv2d" class="l3">DeformConv2d, deform_conv2d</a><a href="#layers-channel-and-spatial-attention-gates" class="l2">Channel and spatial attention gates</a><a href="#layers-attention-and-token-mixing" class="l2">Attention and token mixing</a><a href="#layers-crisscrossattention" class="l3">CrissCrossAttention</a><a href="#layers-axialattention2d" class="l3">AxialAttention2d</a><a href="#layers-neighborhoodattention2d" class="l3">NeighborhoodAttention2d</a><a href="#layers-externalattention" class="l3">ExternalAttention</a><a href="#layers-focalmodulation" class="l3">FocalModulation</a><a href="#layers-crosscovarianceattention" class="l3">CrossCovarianceAttention</a><a href="#layers-multiheadlatentattention" class="l3">MultiHeadLatentAttention</a><a href="#layers-mixerblock" class="l3">MixerBlock</a><a href="#layers-spatialgatingunit-gmlpblock" class="l3">SpatialGatingUnit, GMLPBlock</a><a href="#layers-mixtureofexperts" class="l3">MixtureOfExperts</a><a href="#layers-fourier-and-spectral-layers" class="l2">Fourier and spectral layers</a><a href="#layers-spectralconv1d-spectralconv2d" class="l3">SpectralConv1d, SpectralConv2d</a><a href="#layers-fnoblock2d" class="l3">FNOBlock2d</a><a href="#layers-afno2d" class="l3">AFNO2d</a><a href="#layers-globalfilter2d" class="l3">GlobalFilter2d</a><a href="#layers-fourierunit-ffc2d" class="l3">FourierUnit, FFC2d</a><a href="#layers-graph-layers" class="l2">Graph layers</a><a href="#layers-gcnconv" class="l3">GCNConv</a><a href="#layers-gatconv" class="l3">GATConv</a><a href="#layers-edgeconv" class="l3">EdgeConv</a><a href="#layers-recurrent-and-iterative-layers" class="l2">Recurrent and iterative layers</a><a href="#layers-convlstmcell-convlstm" class="l3">ConvLSTMCell, ConvLSTM</a><a href="#layers-convgrucell-convgru" class="l3">ConvGRUCell, ConvGRU</a><a href="#layers-recurrentconv2d-recurrentresidualblock" class="l3">RecurrentConv2d, RecurrentResidualBlock</a><a href="#layers-picking-a-layer" class="l2">Picking a layer</a></div><div class="grp"><a class="gt" href="#visualization">Visualization</a><a href="#visualization-style" class="l2">Style</a><a href="#visualization-plot-functions" class="l2">Plot functions</a><a href="#visualization-tensorboard" class="l2">TensorBoard</a><a href="#visualization-report" class="l2">report</a><a href="#visualization-compare" class="l2">compare</a></div><div class="grp"><a class="gt" href="#utilities">Utilities</a><a href="#utilities-seed-everything" class="l2">seed_everything</a><a href="#utilities-get-device-to-device" class="l2">get_device / to_device</a><a href="#utilities-batch-helpers" class="l2">Batch helpers</a><a href="#utilities-parameters" class="l2">Parameters</a><a href="#utilities-gpu-status" class="l2">gpu_status</a><a href="#utilities-notify" class="l2">notify</a><a href="#utilities-verbosity" class="l2">Verbosity</a><a href="#utilities-run-folders" class="l2">Run folders</a><a href="#utilities-optional-dependencies" class="l2">Optional dependencies</a></div><div class="grp"><a class="gt" href="#faq">FAQ</a></div><p class="empty" id="nomatch">No matching functions.</p></nav>
 <main id="main">
-<section id="start"><h1>torchmine</h1><p class="lede">A supporter for plain PyTorch training. Not a framework. Reference for version 0.1.0.</p><h2 id="start-overview">Overview</h2>
+<section id="start"><h1>torchmine</h1><p class="lede">A supporter for plain PyTorch training. Not a framework. Reference for version 0.2.0.</p><h2 id="start-overview">Overview</h2>
 <p>You write normal PyTorch: your own <code>nn.Module</code>, any <code>torch.optim</code> optimizer, any loss, any
 <code>DataLoader</code>. torchmine stands next to it and checks, tracks, plots and warns. Every feature is a
 standalone function, so you can use one piece without adopting the rest. Nothing is wrapped:
 <code>trainer.model is model</code>.</p>
-<ul>
-<li><strong>Torch in, torch out.</strong> Inputs are <code>nn.Module</code>, <code>Optimizer</code>, <code>Dataset</code>, <code>DataLoader</code>, tensors and plain callables. Outputs are the same, or plain dicts and dataclasses.</li>
-<li><strong>No base classes required.</strong> You never subclass anything from torchmine to use it.</li>
-<li><strong>Every helper is standalone.</strong> <code>tm.grad_check(model, batch, loss_fn)</code> works without a <code>Trainer</code>.</li>
-<li><strong>Visible magic.</strong> Anything automatic (batch size, transforms, loss suggestion) prints what it chose and why, and returns real torch objects you can edit.</li>
-<li><strong>Warnings tell you the fix.</strong> Not just "GPU idle", but "GPU idle 40% of the time. Try <code>num_workers=8, pin_memory=True</code>."</li>
-</ul>
 <h2 id="start-install">Install</h2>
 <div class="code"><pre><code>pip<span class="w"> </span>install<span class="w"> </span>torchmine<span class="w">            </span><span class="c1"># core: torch, numpy, tqdm</span>
 pip<span class="w"> </span>install<span class="w"> </span>torchmine<span class="o">[</span>all<span class="o">]</span><span class="w">       </span><span class="c1"># + rich, tensorboard, matplotlib, pynvml, torchvision, pillow</span></code></pre></div>
@@ -240,7 +233,8 @@ machine.</p>
   update_ratios.json, train_meta.json
   test_results.json, inspect.json, doctor.json, data_stats.json   (when produced)
   report.html</code></pre></div>
-<p><code>tm.doctor(..., run_dir=...)</code> and <code>tm.data.describe(..., save=run_dir)</code> drop their results into the folder so <code>tm.report(run_dir)</code> includes them.</p></section>
+<p><code>tm.doctor(..., run_dir=...)</code> and <code>tm.data.describe(..., save=run_dir)</code> drop their results into the folder so <code>tm.report(run_dir)</code> includes them.</p>
+<p>Made with ❤️ by NiceGuy</p></section>
 <section id="training"><h1>Training</h1>
 <p><code>import torchmine as tm</code>. Everything here works with your own <code>nn.Module</code>, any <code>torch.optim</code> optimizer and any loss callable <code>(outputs, targets) -&gt; Tensor</code>.</p>
 <h2 id="training-trainer">Trainer</h2>
@@ -914,7 +908,7 @@ machine.</p>
 <h2 id="losses-verifying">Verifying</h2>
 <p><code>tests/test_m6_nn.py</code> checks: Focal with γ = 0 equals CE (including <code>ignore_index</code>), Poly with ε = 0 equals CE, Tversky with α = β = 0.5 equals Dice, perfect predictions give zero Dice/Lovász, reference formulas on small tensors, finite gradients, every reduction mode, a <code>torch.compile</code> smoke test, and AMP (fp16 on CUDA, bf16 on CPU).</p></section>
 <section id="activations"><h1>Activations</h1>
-<p>These activations are in <code>tm.nn</code>, with pure functions in <code>tm.nn.functional</code>. Activations torch already provides (GELU, SiLU, Mish, ...) are not duplicated.</p>
+<p>These activations are in <code>tm.nn</code>, with pure functions in <code>tm.nn.functional</code>. Activations torch already provides (GELU, SiLU, Mish, ...) are not duplicated. For full layers (KAN, attention, dynamic convs, ...) see <a href="#layers">layers</a>.</p>
 <h2 id="activations-gated-ffn-blocks-swiglu-geglu-reglu">Gated FFN blocks: SwiGLU, GeGLU, ReGLU</h2>
 <div class="code"><pre><code><span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">SwiGLU</span><span class="p">(</span><span class="n">dim_in</span><span class="p">,</span> <span class="n">dim_hidden</span><span class="p">,</span> <span class="n">dim_out</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code></pre></div>
 <p>These are full feed-forward blocks: <code>W3( act(x W1) ⊙ (x W2) )</code>. <code>W1</code> and <code>W2</code> are fused into one <code>Linear(dim_in, 2·dim_hidden)</code>. <code>dim_out</code> defaults to <code>dim_in</code>. They work on any <code>(..., dim_in)</code> input.</p>
@@ -950,7 +944,407 @@ machine.</p>
 <p><code>StarReLU(scale=0.8944, bias=-0.4472, learnable=True)</code> computes <code>s · relu(x)² + b</code>. The defaults normalize the output to roughly unit variance for standard-normal inputs. With <code>learnable=False</code>, <code>s</code> and <code>b</code> are buffers instead of parameters. From MetaFormer baselines (Yu et al., 2022).</p>
 <h2 id="activations-snake">Snake</h2>
 <p><code>Snake(channels, alpha=1.0, learnable=True)</code> computes <code>x + sin²(αx)/α</code> with a per-channel α, on inputs shaped <code>(N, C, ...)</code>. It is periodic, which suits audio and time series (e.g. the BigVGAN vocoder). Liu et al., <em>Neural Networks Fail to Learn Periodic Functions and How to Fix It</em>, NeurIPS 2020.</p>
-<p><strong>Common pitfalls:</strong> Snake expects the channel dim at position 1. For <code>(N, T, C)</code> sequences, transpose first.</p></section>
+<p><strong>Common pitfalls:</strong> Snake expects the channel dim at position 1. For <code>(N, T, C)</code> sequences, transpose first.</p>
+<h2 id="activations-learnable-activations">Learnable activations</h2>
+<p>These activations have trainable shape parameters, so the network learns its own nonlinearity. Both start out equal to (or fitted to) a standard activation, so swapping one in does not change the network at initialization.</p>
+<h3 id="activations-splineactivation">SplineActivation</h3>
+<div class="code"><pre><code><span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">SplineActivation</span><span class="p">(</span><span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grid_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">x_range</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span> <span class="n">init</span><span class="o">=</span><span class="s2">"silu"</span><span class="p">)</span></code></pre></div>
+<p>Computes <code>f(x) = base(x) + Σ_j c_j · B_j(x)</code>: a fixed base function plus a learnable B-spline of degree <code>degree</code> on <code>grid_size</code> uniform intervals over <code>x_range</code>. The coefficients start at zero, so at initialization the layer is <em>exactly</em> <code>base</code>. Training bends the curve inside <code>x_range</code>; outside it (plus <code>degree</code> knots of support) the spline vanishes and <code>f</code> is the base function again, so extrapolation stays well behaved.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>channels</code></td>
+<td><code>None</code> = one curve shared by every element. An int = one curve per channel along dim 1 (<code>(N, C, ...)</code> input)</td>
+</tr>
+<tr>
+<td><code>grid_size</code></td>
+<td>spline intervals. More gives finer shapes (<code>grid_size + degree</code> parameters per curve)</td>
+</tr>
+<tr>
+<td><code>degree</code></td>
+<td>1 = piecewise linear, 3 = cubic (smooth)</td>
+</tr>
+<tr>
+<td><code>x_range</code></td>
+<td>where the curve is learnable. Pick it to cover the typical pre-activation range</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td>base function: <code>"silu"</code>, <code>"gelu"</code>, <code>"relu"</code>, <code>"tanh"</code>, <code>"identity"</code> or <code>"zero"</code> (pure spline)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> a tensor with the input's shape and dtype.</p>
+<div class="code"><pre><code><span class="n">act</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">SplineActivation</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span>                  <span class="c1"># per-channel, starts as SiLU</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">act</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span></code></pre></div>
+<p><strong>Common warnings:</strong> "built for C channels at dim 1" means the input's dim 1 doesn't match <code>channels</code>; for <code>(N, L, C)</code> tokens use the shared version (<code>channels=None</code>) or transpose. Memory is about <code>(grid_size + degree)×</code> the input during the forward pass, so prefer the shared curve or a small grid on large feature maps.</p>
+<p>Functional form: <code>tm.nn.functional.spline_activation(x, coeffs, grid, order, base=None)</code>.</p>
+<p>Related: KAN (<code>tm.nn.KANLinear</code>, see <a href="#layers">layers</a>) puts a spline like this on every edge instead of every neuron. Bohra et al., <em>Learning Activation Functions in Deep (Spline) Neural Networks</em>, 2020.</p>
+<h3 id="activations-rationalactivation">RationalActivation</h3>
+<div class="code"><pre><code><span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">RationalActivation</span><span class="p">(</span><span class="n">init</span><span class="o">=</span><span class="s2">"leaky_relu"</span><span class="p">,</span> <span class="n">degrees</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">channels</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code></pre></div>
+<p>The safe Padé Activation Unit: <code>f(x) = (a_0 + a_1 x + … + a_m x^m) / (1 + |b_1||x| + … + |b_n||x|^n)</code>. The denominator is always ≥ 1, so there are no poles and gradients stay finite. All <code>a</code>, <code>b</code> are learnable.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init</code></td>
+<td>starting shape. <code>"relu"</code>, <code>"leaky_relu"</code>, <code>"gelu"</code>, <code>"silu"</code>, <code>"tanh"</code>, <code>"sigmoid"</code> use coefficients fitted on [-3, 3] (max error ≈ 3e-3, ≈ 3e-2 for the ReLU kink). <code>"identity"</code> works with any <code>degrees</code></td>
+</tr>
+<tr>
+<td><code>degrees</code></td>
+<td><code>(m, n)</code> numerator/denominator degrees. Fitted inits exist for <code>(5, 4)</code> only</td>
+</tr>
+<tr>
+<td><code>channels</code></td>
+<td><code>None</code> = shared coefficients. An int = per-channel along dim 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> a tensor with the input's shape.</p>
+<div class="code"><pre><code><span class="n">act</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">RationalActivation</span><span class="p">(</span><span class="s2">"gelu"</span><span class="p">)</span></code></pre></div>
+<p><strong>Common warnings:</strong> outside roughly [-3, 3] the fitted inits behave like a low-degree polynomial ratio rather than the exact target (e.g. ReLU init gives ≈ −0.7 at x = −6). With normalized pre-activations this rarely matters, and training adjusts it. Use a lower learning rate (or a separate param group) for the coefficients if training becomes unstable.</p>
+<p>Functional form: <code>tm.nn.functional.rational(x, numerator, denominator)</code>. Molina et al., <em>Padé Activation Units</em>, ICLR 2020.</p></section>
+<section id="layers"><h1>Layers</h1>
+<p>Research layers as plain <code>nn.Module</code> building blocks, importable from <code>tm.nn</code> (also <code>tm.nn.layers</code>). They are pure PyTorch: no compiled extensions, they run on CPU, and they work with <code>torch.autocast</code> (FFT layers compute in float32 internally). You drop them into your own model; nothing here needs the <code>Trainer</code>.</p>
+<p><strong>Conventions</strong></p>
+<ul>
+<li>Vision layers take <code>(N, C, H, W)</code>. Token layers take <code>(N, L, D)</code>. Graph layers take node features <code>(num_nodes, F)</code> plus a long <code>edge_index</code> of shape <code>(2, E)</code> holding <code>[source, target]</code> rows.</li>
+<li><code>kernel_size</code> must be odd, and padding is always "same" (<code>dilation · (k // 2)</code>), so stride 1 keeps the spatial size and stride 2 gives <code>ceil(H / 2)</code>.</li>
+<li>Every constructor validates its arguments and every forward checks the input rank and channel count. Mistakes raise a <code>ValueError</code> that names the layer, the expected shape and the shape you passed, instead of a deep torch error.</li>
+<li>Layers never modify their input in place.</li>
+</ul>
+<div class="code"><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span><span class="o">,</span><span class="w"> </span><span class="nn">torchmine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tm</span>
+
+<span class="n">block</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">RepVGGBlock</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>
+    <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">CoordAttention</span><span class="p">(</span><span class="mi">32</span><span class="p">),</span>
+    <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">DepthwiseSeparableConv2d</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+    <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">SplineActivation</span><span class="p">(</span><span class="mi">64</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">block</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">))</span>       <span class="c1"># (8, 64, 16, 16)</span></code></pre></div>
+<h2 id="layers-kolmogorov-arnold-networks">Kolmogorov–Arnold networks (KAN)</h2>
+<p>KAN layers replace the fixed activation plus weight matrix of an MLP with a learnable 1-D function on every input→output edge.</p>
+<h3 id="layers-kanlinear">KANLinear</h3>
+<p><code>KANLinear(in_features, out_features, grid_size=5, spline_order=3, grid_range=(-1, 1), base_activation=nn.SiLU, scale_noise=0.1, scale_base=1.0, scale_spline=1.0)</code></p>
+<p>Computes <code>y_o = Σ_i [ w_b · silu(x_i) + w_s · spline_oi(x_i) ]</code>, where each <code>spline_oi</code> is a B-spline of order <code>spline_order</code> on <code>grid_size</code> uniform intervals over <code>grid_range</code>. It is the efficient "basis-matmul" formulation, so the cost is one <code>(N, in·(G+k)) × (in·(G+k), out)</code> matmul plus the base path. It accepts any <code>(..., in_features)</code> input.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid_size</code></td>
+<td>number of spline intervals. More gives finer functions and more parameters (<code>in·out·(G+k)</code>)</td>
+</tr>
+<tr>
+<td><code>spline_order</code></td>
+<td>B-spline degree (3 = cubic)</td>
+</tr>
+<tr>
+<td><code>grid_range</code></td>
+<td>where the splines live. Outside it only the base path is active</td>
+</tr>
+<tr>
+<td><code>base_activation</code></td>
+<td>factory for the residual path, e.g. <code>nn.SiLU</code>, <code>nn.Identity</code></td>
+</tr>
+<tr>
+<td><code>scale_noise</code></td>
+<td>std of the initial spline coefficients, divided by <code>grid_size</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> <code>(..., out_features)</code>.</p>
+<p><strong>Methods:</strong> <code>regularization_loss(l1=1.0, entropy=1.0)</code> is the sparsity penalty from the KAN paper (L1 plus entropy of mean |coefficient| per edge). Add <code>λ · layer.regularization_loss()</code> to your loss to prune edges.</p>
+<div class="code"><pre><code><span class="n">kan</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">KANLinear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">kan</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>                    <span class="c1"># keep inputs inside grid_range</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">task_loss</span> <span class="o">+</span> <span class="mf">1e-4</span> <span class="o">*</span> <span class="n">kan</span><span class="o">.</span><span class="n">regularization_loss</span><span class="p">()</span></code></pre></div>
+<p><strong>Common warnings:</strong> inputs far outside <code>grid_range</code> get no spline contribution, and the layer degrades to <code>Linear(silu(x))</code>. Normalize first (LayerNorm, tanh, BatchNorm) or widen <code>grid_range</code>. Memory is about <code>(G+k)×</code> that of a linear layer's input, so large <code>in_features × grid_size</code> is expensive.</p>
+<p><strong>Paper:</strong> Liu et al., <em>KAN: Kolmogorov–Arnold Networks</em>, 2024.</p>
+<h3 id="layers-kan">KAN</h3>
+<p><code>KAN(widths, **kan_kwargs)</code> is an <code>nn.Sequential</code> of <code>KANLinear</code> layers: <code>KAN([2, 8, 1])</code> maps 2 → 8 → 1. Its <code>regularization_loss()</code> sums the per-layer penalties. The kwargs go to every layer.</p>
+<div class="code"><pre><code><span class="n">model</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">KAN</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">grid_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span></code></pre></div>
+<h3 id="layers-chebykanlinear-legendrekanlinear">ChebyKANLinear, LegendreKANLinear</h3>
+<p><code>ChebyKANLinear(in_features, out_features, degree=4)</code>, <code>LegendreKANLinear(in_features, out_features, degree=4)</code></p>
+<p>These are polynomial KAN layers. Inputs are squashed with <code>tanh</code> into <code>[-1, 1]</code>, expanded in Chebyshev <code>T_0..T_d</code> or Legendre <code>P_0..P_d</code> polynomials, and mixed with learnable coefficients <code>(in, out, d+1)</code>. They have fewer parameters than spline KAN and no grid to tune.</p>
+<p><strong>Returns:</strong> <code>(..., out_features)</code>. <code>layer.basis(x)</code> returns the list of polynomial terms.</p>
+<p><strong>Common warnings:</strong> high degrees (&gt; 8) oscillate. Since inputs pass through <code>tanh</code>, very large activations saturate, so put a norm layer before them.</p>
+<p><strong>Paper:</strong> SS et al., <em>Chebyshev Polynomial-Based Kolmogorov–Arnold Networks</em>, 2024.</p>
+<h3 id="layers-wavkanlinear">WavKANLinear</h3>
+<p><code>WavKANLinear(in_features, out_features, wavelet="mexican_hat"|"morlet"|"dog")</code></p>
+<p>Each edge is <code>w · ψ((x − t) / s)</code> with learnable scale <code>s</code> and translation <code>t</code>, plus a SiLU base path. Wavelets are localized in both space and frequency, which helps with signals that have sharp features. Memory is <code>(N, out, in)</code>.</p>
+<p><strong>Paper:</strong> Bozorgasl &amp; Chen, <em>Wav-KAN: Wavelet Kolmogorov–Arnold Networks</em>, 2024.</p>
+<h2 id="layers-efficient-and-structured-convolutions">Efficient and structured convolutions</h2>
+<h3 id="layers-depthwiseseparableconv2d">DepthwiseSeparableConv2d</h3>
+<p><code>DepthwiseSeparableConv2d(in_channels, out_channels, kernel_size=3, stride=1, dilation=1, bias=True)</code></p>
+<p>A depthwise <code>k×k</code> conv followed by a pointwise <code>1×1</code> conv. It costs about <code>1/out + 1/k²</code> of a full conv's FLOPs and parameters. <strong>Returns</strong> <code>(N, out, H/stride, W/stride)</code>. <strong>When:</strong> mobile backbones and any place a full conv is too heavy. Chollet, <em>Xception</em>, CVPR 2017.</p>
+<h3 id="layers-wsconv2d">WSConv2d</h3>
+<p><code>WSConv2d(*conv2d_args, eps=1e-5, **conv2d_kwargs)</code> is an <code>nn.Conv2d</code> subclass, so it takes the same arguments. Each filter's weight is standardized to zero mean and unit variance on every forward pass. <code>standardized_weight()</code> returns the weight actually used. <strong>When:</strong> with GroupNorm and small batches, or in normalizer-free nets. Qiao et al., <em>Micro-Batch Training with Batch-Channel Normalization and Weight Standardization</em>, 2019.</p>
+<p><strong>Common warnings:</strong> because the weight is renormalized, weight decay no longer shrinks the function. Pair it with GroupNorm/LayerNorm, not BatchNorm, if you want the full benefit.</p>
+<h3 id="layers-mixconv2d">MixConv2d</h3>
+<p><code>MixConv2d(channels, kernel_sizes=(3, 5, 7), stride=1)</code></p>
+<p>A depthwise conv with channels split evenly across kernel sizes (the first split gets the remainder), so one layer sees several receptive fields. It keeps the channel count. Tan &amp; Le, <em>MixConv</em>, BMVC 2019.</p>
+<h3 id="layers-largekernelconv2d">LargeKernelConv2d</h3>
+<p><code>LargeKernelConv2d(channels, kernel_size=21, dilation=3, attention=True)</code></p>
+<p>Approximates a <code>kernel_size × kernel_size</code> depthwise conv with a <code>(2d−1)</code> depthwise conv, a dilated depthwise conv and a <code>1×1</code> conv. With <code>attention=True</code> it returns <code>x · LKA(x)</code> (VAN's Large Kernel Attention); otherwise it returns the conv output. Guo et al., <em>Visual Attention Network</em>, 2022.</p>
+<h3 id="layers-ghostconv2d">GhostConv2d</h3>
+<p><code>GhostConv2d(in_channels, out_channels, kernel_size=1, ratio=2, dw_size=3, stride=1, relu=True)</code></p>
+<p>A primary conv produces <code>ceil(out / ratio)</code> maps, and cheap depthwise convs generate the rest ("ghost" features). Each part has BN, plus ReLU when <code>relu=True</code>. Han et al., <em>GhostNet</em>, CVPR 2020.</p>
+<h3 id="layers-partialconv2d">PartialConv2d</h3>
+<p><code>PartialConv2d(channels, n_div=4, kernel_size=3)</code></p>
+<p>Convolves only the first <code>channels // n_div</code> channels and passes the rest through unchanged. It is FasterNet's PConv, cutting FLOPs and memory access; follow it with a pointwise conv to mix channels. Chen et al., <em>Run, Don't Walk</em>, CVPR 2023.</p>
+<p><strong>Common warnings:</strong> this is not the inpainting "partial convolution" (Liu et al., 2018), which renormalizes by a mask.</p>
+<h3 id="layers-octaveconv2d">OctaveConv2d</h3>
+<p><code>OctaveConv2d(in_channels, out_channels, kernel_size=3, alpha_in=0.5, alpha_out=0.5, stride=1, bias=False)</code></p>
+<p>Splits features into a high-frequency group at full resolution and a low-frequency group at half resolution, with four cross paths (h→h, h→l, l→h, l→l). Use <code>alpha_in=0</code> on the first layer (it takes a tensor) and <code>alpha_out=0</code> on the last (it returns a tensor). Middle layers take and return a <code>(high, low)</code> tuple. With <code>alpha_in=alpha_out=0</code> it is exactly a plain conv. Chen et al., <em>Drop an Octave</em>, ICCV 2019.</p>
+<div class="code"><pre><code><span class="n">first</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">OctaveConv2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">alpha_in</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">mid</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">OctaveConv2d</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+<span class="n">last</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">OctaveConv2d</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">alpha_out</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">last</span><span class="p">(</span><span class="n">mid</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span></code></pre></div>
+<p><strong>Common warnings:</strong> "expects a (high, low) tuple" means you passed a tensor to a layer with <code>alpha_in &gt; 0</code>. Inputs need <code>H, W &gt;= 2</code> (4 with stride 2).</p>
+<h2 id="layers-difference-convolutions">Difference convolutions</h2>
+<p>These compute gradient-like features (central, angular, radial pixel differences). Each one is mathematically a plain conv with a transformed kernel, so <code>effective_weight()</code> returns that kernel and <code>to_conv2d()</code> returns an equivalent <code>nn.Conv2d</code> for deployment.</p>
+<h3 id="layers-cdconv2d">CDConv2d</h3>
+<p><code>CDConv2d(in_channels, out_channels, kernel_size=3, stride=1, dilation=1, groups=1, bias=False, theta=0.7)</code></p>
+<p>Central difference conv: <code>θ · Σ w·(x_p − x_center) + (1−θ) · Σ w·x_p</code>. <code>theta=0</code> is a plain conv and <code>theta=1</code> is a pure difference. It captures fine texture and is robust to illumination. Yu et al., <em>Searching Central Difference Convolutional Networks for Face Anti-Spoofing</em>, CVPR 2020.</p>
+<h3 id="layers-pixeldifferenceconv2d">PixelDifferenceConv2d</h3>
+<p><code>PixelDifferenceConv2d(in_channels, out_channels, mode="cd", stride=1, dilation=1, groups=1, bias=False)</code></p>
+<p>A 3×3 pixel difference conv from PiDiNet. <code>mode="cv"</code> is vanilla, <code>"cd"</code> central difference, <code>"ad"</code> angular difference (each pixel minus its clockwise neighbor) and <code>"rd"</code> radial difference (outer 5×5 ring minus inner ring; the effective kernel is 5×5). <strong>When:</strong> edge and contour detection, lightweight texture features. Su et al., <em>Pixel Difference Networks for Efficient Edge Detection</em>, ICCV 2021.</p>
+<h2 id="layers-reparameterizable-blocks">Reparameterizable blocks</h2>
+<h3 id="layers-repvggblock">RepVGGBlock</h3>
+<p><code>RepVGGBlock(in_channels, out_channels, stride=1, groups=1, act=True)</code></p>
+<p>Sums a 3×3 conv+BN, a 1×1 conv+BN and an identity BN branch (identity only when <code>in == out</code> and <code>stride == 1</code>), then applies ReLU. After training, <code>block.reparameterize()</code> fuses everything into a single 3×3 conv in place and returns the block. In eval mode the output is identical (tested to 1e-5) and inference is faster. <code>fused_kernel()</code> returns the fused <code>(weight, bias)</code> without changing the block, and <code>deployed</code> says whether it has been fused.</p>
+<div class="code"><pre><code><span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">modules</span><span class="p">():</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">RepVGGBlock</span><span class="p">):</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">reparameterize</span><span class="p">()</span></code></pre></div>
+<p><strong>Common warnings:</strong> fuse only in eval mode; the result uses BN running statistics. A fused block's <code>state_dict</code> has different keys (<code>fused.*</code>), so save the training checkpoint before fusing. Ding et al., <em>RepVGG</em>, CVPR 2021.</p>
+<h2 id="layers-dynamic-convolutions">Dynamic convolutions</h2>
+<h3 id="layers-condconv2d">CondConv2d</h3>
+<p><code>CondConv2d(in_channels, out_channels, kernel_size=3, num_experts=4, stride=1, dilation=1, groups=1, bias=True, dropout=0.0)</code></p>
+<p>Each sample gets its own kernel <code>Σ_e r_e · W_e</code>, where <code>r = sigmoid(Linear(GAP(x)))</code>. Capacity grows with <code>num_experts</code> at roughly constant FLOPs. <code>routing(x)</code> returns <code>r</code> with shape <code>(N, E)</code>. Yang et al., <em>CondConv</em>, NeurIPS 2019.</p>
+<h3 id="layers-dynamicconv2d">DynamicConv2d</h3>
+<p><code>DynamicConv2d(..., num_experts=4, reduction=4, temperature=30.0)</code></p>
+<p>Like CondConv but with a softmax over experts, so the weights sum to 1. The temperature starts high (30), giving near-uniform mixing early in training. Chen et al., <em>Dynamic Convolution</em>, CVPR 2020.</p>
+<h3 id="layers-odconv2d">ODConv2d</h3>
+<p><code>ODConv2d(in_channels, out_channels, kernel_size=3, num_experts=4, stride=1, dilation=1, groups=1, reduction=0.0625, min_hidden=16, temperature=1.0)</code></p>
+<p>Omni-dimensional dynamic conv: four attentions (spatial <code>k×k</code>, input channel, output channel, expert) multiply the kernel per sample. <code>attentions(x)</code> returns them as a dict. Li et al., <em>Omni-Dimensional Dynamic Convolution</em>, ICLR 2022.</p>
+<p><strong>Common warnings (all three):</strong> per-sample kernels are implemented as one grouped conv over the batch, so memory scales with <code>N · out · in · k²</code>. Large batches with wide layers can be heavy.</p>
+<h3 id="layers-involution2d">Involution2d</h3>
+<p><code>Involution2d(channels, kernel_size=7, stride=1, group_channels=16, reduction=4)</code></p>
+<p>The inverse of convolution: a <code>k×k</code> kernel is generated from each pixel's own features and shared across the <code>group_channels</code> channels of a group. It is location-specific and channel-agnostic. The channel count is preserved. Li et al., <em>Involution</em>, CVPR 2021.</p>
+<h3 id="layers-deformconv2d-deform-conv2d">DeformConv2d, deform_conv2d</h3>
+<p><code>DeformConv2d(in_channels, out_channels, kernel_size=3, stride=1, dilation=1, groups=1, offset_groups=1, modulated=True, bias=True)</code></p>
+<p>A conv whose <code>k×k</code> sampling grid is shifted per pixel by learned offsets, predicted by a zero-initialized conv so training starts as a plain conv. <code>modulated=True</code> (DCNv2) also learns a sigmoid mask per tap, initialized to 0.5. It is implemented with bilinear <code>grid_sample</code>, needs no compiled ops, and matches <code>torchvision.ops.deform_conv2d</code> (tested).</p>
+<p><code>deform_conv2d(x, offset, weight, bias=None, stride=1, padding=0, dilation=1, mask=None)</code> is the functional form, with torchvision's offset layout <code>(N, 2·G·kh·kw, Ho, Wo)</code> as <code>(dy, dx)</code> pairs.</p>
+<p><strong>Common warnings:</strong> memory is <code>k²×</code> the input (all samples are materialized). On CUDA, torchvision's kernel is faster when it is available. Dai et al., <em>Deformable Convolutional Networks</em>, ICCV 2017; Zhu et al., <em>Deformable ConvNets v2</em>, CVPR 2019.</p>
+<h2 id="layers-channel-and-spatial-attention-gates">Channel and spatial attention gates</h2>
+<p>All of these keep the input shape and return <code>x</code> reweighted.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Signature</th>
+<th>What it gates</th>
+<th>Paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SEBlock</code></td>
+<td><code>(channels, reduction=16, min_hidden=8)</code></td>
+<td>channels, from global average pool → MLP → sigmoid. Also accepts 3-D/5-D inputs</td>
+<td>Hu et al., <em>Squeeze-and-Excitation Networks</em>, CVPR 2018</td>
+</tr>
+<tr>
+<td><code>ECA</code></td>
+<td><code>(channels, kernel_size=None, gamma=2, b=1)</code></td>
+<td>channels, via a 1-D conv over pooled channels; <code>k</code> chosen from <code>C</code> when <code>None</code></td>
+<td>Wang et al., <em>ECA-Net</em>, CVPR 2020</td>
+</tr>
+<tr>
+<td><code>GlobalContextBlock</code></td>
+<td><code>(channels, reduction=16)</code></td>
+<td>adds an attention-pooled global context vector to every position</td>
+<td>Cao et al., <em>GCNet</em>, ICCVW 2019</td>
+</tr>
+<tr>
+<td><code>SimAM</code></td>
+<td><code>(e_lambda=1e-4)</code></td>
+<td>every element, parameter-free, from an energy function</td>
+<td>Yang et al., <em>SimAM</em>, ICML 2021</td>
+</tr>
+<tr>
+<td><code>CoordAttention</code></td>
+<td><code>(channels, reduction=32, min_hidden=8)</code></td>
+<td>channels × position, from H- and W-pooled descriptors</td>
+<td>Hou et al., <em>Coordinate Attention</em>, CVPR 2021</td>
+</tr>
+<tr>
+<td><code>TripletAttention</code></td>
+<td><code>(kernel_size=7, spatial=True)</code></td>
+<td>the (C,W), (H,C) and (H,W) planes via rotations, averaged</td>
+<td>Misra et al., <em>Rotate to Attend</em>, WACV 2021</td>
+</tr>
+<tr>
+<td><code>PolarizedSelfAttention</code></td>
+<td><code>(channels, mode="parallel"\|"sequential")</code></td>
+<td>channel-only and spatial-only branches; <code>channel_gate</code>/<code>spatial_gate</code> exposed</td>
+<td>Liu et al., <em>Polarized Self-Attention</em>, 2021</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><pre><code><span class="n">feat</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">SEBlock</span><span class="p">(</span><span class="mi">256</span><span class="p">)(</span><span class="n">feat</span><span class="p">)</span></code></pre></div>
+<p><strong>Common warnings:</strong> gates multiply features by values in (0, 1). Stacking many of them without residual connections shrinks activations; use them inside residual blocks.</p>
+<h2 id="layers-attention-and-token-mixing">Attention and token mixing</h2>
+<h3 id="layers-crisscrossattention">CrissCrossAttention</h3>
+<p><code>CrissCrossAttention(channels, reduction=8)</code></p>
+<p>Each pixel attends to all pixels in its row and column, costing <code>O(HW(H+W))</code> instead of <code>O((HW)²)</code>. Apply it twice to reach every pixel. The output is <code>γ · attention + x</code> with <code>γ</code> initialized to 0, so the block starts as the identity. Huang et al., <em>CCNet</em>, ICCV 2019.</p>
+<h3 id="layers-axialattention2d">AxialAttention2d</h3>
+<p><code>AxialAttention2d(channels, heads=4, dropout=0.0)</code></p>
+<p>Multi-head self-attention along H, then along W (two <code>nn.MultiheadAttention</code>). It gives a global receptive field at <code>O(HW(H+W))</code> and has no residual inside. Ho et al., <em>Axial Attention in Multidimensional Transformers</em>, 2019.</p>
+<h3 id="layers-neighborhoodattention2d">NeighborhoodAttention2d</h3>
+<p><code>NeighborhoodAttention2d(channels, heads=4, kernel_size=7, qkv_bias=True)</code></p>
+<p>Each pixel attends to its <code>k×k</code> nearest neighbors. Windows are clamped at borders, so every query sees exactly <code>k²</code> keys, and there is a learnable relative position bias. With <code>kernel_size</code> equal to the image size it is exactly global attention (tested).</p>
+<p><strong>Common warnings:</strong> needs <code>H, W &gt;= kernel_size</code>. This pure-torch version gathers neighbors explicitly; memory is <code>N·H·W·k²·d</code>, fine for small maps but use NATTEN for large ones. Hassani et al., <em>Neighborhood Attention Transformer</em>, CVPR 2023.</p>
+<h3 id="layers-externalattention">ExternalAttention</h3>
+<p><code>ExternalAttention(dim, memory=64)</code> on <code>(N, L, D)</code>. Attention against two small learnable memory matrices shared across the dataset, with double normalization (softmax over tokens, then L1 over memory slots). Linear in <code>L</code>. Guo et al., <em>Beyond Self-Attention: External Attention</em>, 2021.</p>
+<h3 id="layers-focalmodulation">FocalModulation</h3>
+<p><code>FocalModulation(channels, focal_level=2, focal_window=3, focal_factor=2, dropout=0.0)</code> on <code>(N, C, H, W)</code>. Replaces self-attention with gated aggregation of multi-scale depthwise contexts plus a global context, which modulates a query projection. Yang et al., <em>Focal Modulation Networks</em>, NeurIPS 2022.</p>
+<h3 id="layers-crosscovarianceattention">CrossCovarianceAttention</h3>
+<p><code>CrossCovarianceAttention(dim, heads=8, qkv_bias=False)</code> on <code>(N, L, D)</code>. Attention between feature channels (<code>d×d</code> per head, on L2-normalized q/k with a learnable temperature) instead of between tokens. Linear in sequence length and equivariant to token permutations. El-Nouby et al., <em>XCiT</em>, NeurIPS 2021.</p>
+<h3 id="layers-multiheadlatentattention">MultiHeadLatentAttention</h3>
+<p><code>MultiHeadLatentAttention(dim, heads=8, kv_latent_dim=dim//4, q_latent_dim=None, causal=False, dropout=0.0)</code> on <code>(N, L, D)</code>.</p>
+<p>Keys and values are up-projected from one small shared latent <code>c = LayerNorm(W_down · x)</code>, so an inference cache stores only <code>kv_latent_dim</code> numbers per token instead of <code>2·dim</code>. <code>q_latent_dim</code> optionally low-ranks the query too.</p>
+<ul>
+<li><code>forward(x, attn_mask=None, latent_cache=None)</code>. <code>attn_mask</code> follows <code>F.scaled_dot_product_attention</code>. Pass <code>latent_cache=layer.latent(prefix)</code> to attend over earlier tokens; with <code>causal=True</code> the mask is offset correctly (tested against the full sequence).</li>
+<li><code>latent(x)</code> returns the <code>(N, L, kv_latent_dim)</code> latent.</li>
+</ul>
+<p><strong>Common warnings:</strong> this is MLA without DeepSeek's decoupled RoPE key; add positional information yourself (e.g. apply RoPE to the input or use learned positions). DeepSeek-AI, <em>DeepSeek-V2</em>, 2024.</p>
+<h3 id="layers-mixerblock">MixerBlock</h3>
+<p><code>MixerBlock(num_tokens, dim, token_hidden=num_tokens//2, channel_hidden=4·dim, dropout=0.0)</code> on <code>(N, L, D)</code>. A pre-norm residual token-mixing MLP (across L), then a channel-mixing MLP (across D). <code>L</code> must equal <code>num_tokens</code>. Tolstikhin et al., <em>MLP-Mixer</em>, NeurIPS 2021.</p>
+<h3 id="layers-spatialgatingunit-gmlpblock">SpatialGatingUnit, GMLPBlock</h3>
+<p><code>SpatialGatingUnit(dim, num_tokens, causal=False)</code> splits channels in half and multiplies one half by a linear projection across tokens of the other. The weight is initialized near 0 and the bias to 1, so it starts as a near-identity gate. Output is <code>(N, L, dim/2)</code>. <code>causal=True</code> masks future tokens.</p>
+<p><code>GMLPBlock(dim, num_tokens, hidden=6·dim, causal=False)</code> is the full pre-norm residual gMLP block. Liu et al., <em>Pay Attention to MLPs</em>, NeurIPS 2021.</p>
+<h3 id="layers-mixtureofexperts">MixtureOfExperts</h3>
+<p><code>MixtureOfExperts(dim, num_experts=8, top_k=2, hidden=4·dim, expert=None, noise_std=0.0)</code> on <code>(..., dim)</code>.</p>
+<p>A softmax router picks the <code>top_k</code> experts per token; their outputs are combined with renormalized gate weights. After every forward:</p>
+<ul>
+<li><code>moe.aux_loss</code> holds the Switch-Transformer load-balancing loss <code>E · Σ f_e · P_e</code> (1.0 when perfectly balanced). Add <code>coef * moe.aux_loss</code> (typically 1e-2) to your loss.</li>
+<li><code>moe.last_load</code> holds the fraction of routing slots each expert received.</li>
+</ul>
+<p><code>expert=lambda dim, hidden: nn.Module</code> swaps in your own expert. <code>noise_std</code> adds router noise during training. <code>route(tokens)</code> returns <code>(probs, weights, indices)</code>.</p>
+<div class="code"><pre><code><span class="n">moe</span> <span class="o">=</span> <span class="n">tm</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">MixtureOfExperts</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="n">num_experts</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">moe</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">task_loss</span> <span class="o">+</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">moe</span><span class="o">.</span><span class="n">aux_loss</span></code></pre></div>
+<p><strong>Common warnings:</strong> without the aux loss, routing usually collapses onto a few experts; watch <code>last_load</code>. Experts run as a Python loop over experts (no capacity dropping), which is fine up to tens of experts. Shazeer et al., <em>Outrageously Large Neural Networks</em>, ICLR 2017; Fedus et al., <em>Switch Transformers</em>, JMLR 2022.</p>
+<h2 id="layers-fourier-and-spectral-layers">Fourier and spectral layers</h2>
+<p>All FFTs run in float32 and cast back, so these work under bf16/fp16 autocast. Complex weights are stored as real tensors with a trailing dim of 2, so every optimizer, <code>weight_stats</code> and checkpointing works unchanged.</p>
+<h3 id="layers-spectralconv1d-spectralconv2d">SpectralConv1d, SpectralConv2d</h3>
+<p><code>SpectralConv1d(in_channels, out_channels, modes)</code>, <code>SpectralConv2d(in_channels, out_channels, modes1, modes2)</code></p>
+<p>The Fourier Neural Operator layer: an FFT, a learned complex channel mixing on the lowest <code>modes</code> frequencies (both positive and negative row frequencies in 2-D), with the higher frequencies zeroed, then an inverse FFT. Because the weights live in frequency space, the same layer runs at any input resolution (it is trained at one and evaluated at another).</p>
+<p>Weights use a variance-preserving init (<code>std = 1/sqrt(2·in)</code> per real/imaginary part); the reference FNO code's <code>1/(in·out)</code> makes outputs vanish for wide layers, which <code>tm.check_init</code> flags.</p>
+<p><strong>Common warnings:</strong> it is a low-pass layer by design, and frequencies above <code>modes</code> are discarded. Pair it with a pointwise path (<code>FNOBlock2d</code>) so high-frequency information can still flow. Li et al., <em>Fourier Neural Operator for Parametric PDEs</em>, ICLR 2021.</p>
+<h3 id="layers-fnoblock2d">FNOBlock2d</h3>
+<p><code>FNOBlock2d(channels, modes1, modes2, activation=nn.GELU)</code> computes <code>act(SpectralConv2d(x) + Conv1×1(x))</code>, one FNO layer. Stack 4 of them between a lifting and a projection conv for a full FNO.</p>
+<h3 id="layers-afno2d">AFNO2d</h3>
+<p><code>AFNO2d(channels, num_blocks=8, sparsity_threshold=0.01, hard_thresholding_fraction=1.0, hidden_factor=1)</code> on <code>(N, C, H, W)</code>. A token mixer that applies a block-diagonal two-layer complex MLP in Fourier space with soft-shrinkage for sparsity. <code>hard_thresholding_fraction &lt; 1</code> keeps only the lowest fraction of width frequencies. As in the paper, the input is added back (residual inside). Guibas et al., <em>Adaptive Fourier Neural Operators</em>, ICLR 2022.</p>
+<h3 id="layers-globalfilter2d">GlobalFilter2d</h3>
+<p><code>GlobalFilter2d(channels, height, width)</code> multiplies the 2-D spectrum elementwise by a learnable complex filter, a global depthwise conv in <code>O(HW log HW)</code>. The input size is fixed at construction. Rao et al., <em>Global Filter Networks</em>, NeurIPS 2021.</p>
+<h3 id="layers-fourierunit-ffc2d">FourierUnit, FFC2d</h3>
+<p><code>FourierUnit(in_channels, out_channels)</code> applies 1×1 conv + BN + ReLU on the stacked real and imaginary parts of the spectrum: a global receptive field in one layer.</p>
+<p><code>FFC2d(in_channels, out_channels, kernel_size=3, ratio_in=0.5, ratio_out=0.5, stride=1, bias=False)</code> is Fast Fourier Convolution. A local branch (ordinary convs) and a global branch (spectral transform built on <code>FourierUnit</code>) exchange information. Like <code>OctaveConv2d</code>, it takes a tensor when <code>ratio_in=0</code>, returns a tensor when <code>ratio_out=0</code>, and uses <code>(local, global)</code> tuples in between. Chi et al., <em>Fast Fourier Convolution</em>, NeurIPS 2020.</p>
+<h2 id="layers-graph-layers">Graph layers</h2>
+<p>Pure torch, no PyG required. <code>edge_index[0]</code> is the source and <code>edge_index[1]</code> the target; messages flow source → target. The layers validate that <code>edge_index</code> is <code>(2, E)</code>, an integer type, and in range.</p>
+<h3 id="layers-gcnconv">GCNConv</h3>
+<p><code>GCNConv(in_features, out_features, self_loops=True, bias=True)</code>. Computes <code>D^-½ (A + I) D^-½ X W</code>; <code>forward(x, edge_index, edge_weight=None)</code>. Matches the dense formula (tested). Kipf &amp; Welling, <em>Semi-Supervised Classification with Graph Convolutional Networks</em>, ICLR 2017.</p>
+<h3 id="layers-gatconv">GATConv</h3>
+<p><code>GATConv(in_features, out_features, heads=1, concat=True, negative_slope=0.2, dropout=0.0, self_loops=True, bias=True)</code>. Attention over incoming edges, <code>softmax_j LeakyReLU(aᵀ[Wh_i ‖ Wh_j])</code>. Heads are concatenated (<code>heads·out</code>) or averaged (<code>out</code>). <code>forward(x, edge_index, return_attention=False)</code>; with <code>True</code> it also returns the per-edge attention <code>(E', heads)</code> including self loops. Veličković et al., <em>Graph Attention Networks</em>, ICLR 2018.</p>
+<h3 id="layers-edgeconv">EdgeConv</h3>
+<p><code>EdgeConv(in_channels, out_channels, k=20)</code> on point features <code>(B, C, N)</code>. A dynamic graph conv: the kNN graph is rebuilt from the current features at every layer, and each point takes the max over neighbors of <code>MLP([x_i, x_j − x_i])</code>. Equivariant to point permutations. Wang et al., <em>Dynamic Graph CNN for Learning on Point Clouds</em>, TOG 2019.</p>
+<p><strong>Common warnings:</strong> kNN builds an <code>N×N</code> distance matrix per sample, so use it for clouds up to a few thousand points.</p>
+<p>Helpers in <code>tm.nn.layers.graph</code>: <code>add_self_loops(edge_index, num_nodes)</code>, <code>scatter_softmax(scores, index, num_nodes)</code>, <code>knn(x, k)</code>.</p>
+<h2 id="layers-recurrent-and-iterative-layers">Recurrent and iterative layers</h2>
+<h3 id="layers-convlstmcell-convlstm">ConvLSTMCell, ConvLSTM</h3>
+<p><code>ConvLSTMCell(in_channels, hidden_channels, kernel_size=3, bias=True)</code>: <code>cell(x, state=None) -&gt; (h, c)</code> for one <code>(N, C, H, W)</code> step.</p>
+<p><code>ConvLSTM(in_channels, hidden_channels, kernel_size=3, num_layers=1, batch_first=True)</code>. Input <code>(N, T, C, H, W)</code> (or <code>(T, N, …)</code> with <code>batch_first=False</code>). Returns <code>(outputs, (h_n, c_n))</code> like <code>nn.LSTM</code>: outputs <code>(N, T, hidden, H, W)</code> from the last layer, and <code>h_n</code>, <code>c_n</code> of shape <code>(num_layers, N, hidden, H, W)</code>. Pass the state back to continue a sequence (tested equal to one long run). Shi et al., <em>Convolutional LSTM Network</em>, NeurIPS 2015.</p>
+<h3 id="layers-convgrucell-convgru">ConvGRUCell, ConvGRU</h3>
+<p>The GRU version with the same API; <code>ConvGRU</code> returns <code>(outputs, h_n)</code>. Ballas et al., <em>Delving Deeper into Convolutional Networks for Learning Video Representations</em>, ICLR 2016.</p>
+<h3 id="layers-recurrentconv2d-recurrentresidualblock">RecurrentConv2d, RecurrentResidualBlock</h3>
+<p><code>RecurrentConv2d(channels, kernel_size=3, steps=2)</code> unrolls <code>y ← conv(x + y)</code> <code>steps</code> times with one shared conv+BN+ReLU, giving a growing receptive field with constant parameters (Liang &amp; Hu, CVPR 2015). <code>RecurrentResidualBlock(in_channels, out_channels, steps=2)</code> is the R2U-Net block: a 1×1 projection, two recurrent convs and a residual add (Alom et al., 2018).</p>
+<h2 id="layers-picking-a-layer">Picking a layer</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer FLOPs</td>
+<td><code>DepthwiseSeparableConv2d</code>, <code>GhostConv2d</code>, <code>PartialConv2d</code>, <code>OctaveConv2d</code></td>
+</tr>
+<tr>
+<td>Faster inference after training</td>
+<td><code>RepVGGBlock.reparameterize()</code>, <code>CDConv2d.to_conv2d()</code></td>
+</tr>
+<tr>
+<td>More capacity at the same FLOPs</td>
+<td><code>CondConv2d</code>, <code>DynamicConv2d</code>, <code>ODConv2d</code>, <code>MixtureOfExperts</code></td>
+</tr>
+<tr>
+<td>Large or global receptive field</td>
+<td><code>LargeKernelConv2d</code>, <code>FFC2d</code>, <code>GlobalFilter2d</code>, <code>AxialAttention2d</code>, <code>CrissCrossAttention</code></td>
+</tr>
+<tr>
+<td>Cheap attention add-on</td>
+<td><code>ECA</code>, <code>SEBlock</code>, <code>SimAM</code>, <code>CoordAttention</code></td>
+</tr>
+<tr>
+<td>Geometric deformation</td>
+<td><code>DeformConv2d</code></td>
+</tr>
+<tr>
+<td>Edges and texture</td>
+<td><code>PixelDifferenceConv2d</code>, <code>CDConv2d</code></td>
+</tr>
+<tr>
+<td>PDEs and physical fields</td>
+<td><code>SpectralConv2d</code>, <code>FNOBlock2d</code>, <code>AFNO2d</code></td>
+</tr>
+<tr>
+<td>Interpretable small models, function fitting</td>
+<td><code>KAN</code>, <code>KANLinear</code>, <code>ChebyKANLinear</code></td>
+</tr>
+<tr>
+<td>Video and spatio-temporal data</td>
+<td><code>ConvLSTM</code>, <code>ConvGRU</code></td>
+</tr>
+<tr>
+<td>Graphs and point clouds</td>
+<td><code>GCNConv</code>, <code>GATConv</code>, <code>EdgeConv</code></td>
+</tr>
+<tr>
+<td>Long sequences, KV cache memory</td>
+<td><code>MultiHeadLatentAttention</code>, <code>CrossCovarianceAttention</code>, <code>ExternalAttention</code></td>
+</tr>
+</tbody>
+</table></div></section>
 <section id="visualization"><h1>Visualization and reports</h1>
 <p>TensorBoard is the main live backend. PNGs go to <code>run_dir/plots/</code>, and <code>report.html</code> collects everything in one file. Plot functions use <code>matplotlib.figure.Figure</code> directly (no pyplot global state), return the Figure, and accept <code>save=path</code>. They need <code>pip install torchmine[plots]</code>.</p>
 <h2 id="visualization-style">Style</h2>

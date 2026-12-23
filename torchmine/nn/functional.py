@@ -1,4 +1,4 @@
-"""Pure-function losses and activations. Shapes and formulas: docs/losses.md."""
+"""Pure-function losses and activations. Formulas: docs/losses.md, docs/activations.md."""
 
 from __future__ import annotations
 
@@ -477,3 +477,25 @@ def snake(x: Tensor, alpha: Tensor | float = 1.0) -> Tensor:
     if isinstance(alpha, Tensor) and alpha.dim() == 1 and x.dim() > 2:
         alpha = alpha.view(1, -1, *([1] * (x.dim() - 2)))
     return x + torch.sin(alpha * x).square() / (alpha + 1e-9)
+
+
+def rational(x: Tensor, numerator: Tensor, denominator: Tensor) -> Tensor:
+    """Safe Padé activation (Molina et al. 2020): Σaₖxᵏ / (1 + Σₖ≥₁|bₖ||x|ᵏ)."""
+    num = torch.zeros_like(x)
+    for a in reversed(numerator.unbind(-1)):
+        num = num * x + a
+    ax = x.abs()
+    den = torch.zeros_like(x)
+    for b in reversed(denominator.abs().unbind(-1)):
+        den = (den + b) * ax
+    return num / (1 + den)
+
+
+def spline_activation(
+    x: Tensor, coeffs: Tensor, grid: Tensor, order: int, base: Tensor | None = None
+) -> Tensor:
+    """base + Σ cⱼBⱼ(x) for x (..., R) with B-spline knots (R, G+2k+1) and coeffs (R, G+k)."""
+    from torchmine.nn.layers._bspline import bspline_basis
+
+    out = (bspline_basis(x, grid.to(x.dtype), order) * coeffs.to(x.dtype)).sum(-1)
+    return out if base is None else out + base

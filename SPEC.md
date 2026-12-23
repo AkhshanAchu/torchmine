@@ -98,6 +98,7 @@ torchmine/
     losses/              one file per family
     activations.py
     functional.py
+    layers/              research layers, one file per family (kan, conv, attention, fourier, ...)
   viz/
     dashboard.py         rich live + tqdm fallback
     tensorboard.py
@@ -309,8 +310,14 @@ Each: `nn.Module` with `reduction="mean"|"sum"|"none"`, supports `ignore_index` 
 ### 6.2 Activations
 `SwiGLU(dim_in, dim_hidden, dim_out=None, bias=False)`, `GeGLU`, `ReGLU` (full gated FFN blocks), plus pointwise `SquaredReLU`, `StarReLU(scale=0.8944, bias=-0.4472, learnable=True)`, `Snake(channels, alpha=1.0, learnable=True)`.
 
+Learnable: `SplineActivation(channels=None, grid_size=8, degree=3, x_range=(-3, 3), init="silu")` (base fn + zero-init B-spline, exact base at init), `RationalActivation(init="leaky_relu", degrees=(5, 4), channels=None)` (safe PAU, fitted inits).
+
+### 6.4 Layers
+`torchmine/nn/layers/`, re-exported from `tm.nn`. Pure PyTorch, CPU, autocast-safe (FFT in float32), complex weights stored as real `(..., 2)`. Vision `(N,C,H,W)`, tokens `(N,L,D)`, graphs `(num_nodes,F)` + `(2,E)` edge_index. Odd kernels, "same" padding. Constructors and forwards validate and raise `ValueError` naming the layer and shapes. Families: KAN (`KANLinear`, `KAN`, `ChebyKANLinear`, `LegendreKANLinear`, `WavKANLinear`); efficient convs; difference/reparam convs (`to_conv2d()`, `reparameterize()` exact in eval); dynamic convs incl. `DeformConv2d` matching `torchvision.ops.deform_conv2d`; attention gates; attention/token mixers incl. `MultiHeadLatentAttention` with latent cache and `MixtureOfExperts` with `aux_loss`; Fourier (FNO, AFNO, GFNet, FFC); graph (GCN, GAT, EdgeConv); ConvLSTM/ConvGRU. Full list: `docs/layers.md`.
+
 ### 6.3 Tests for nn
 Each loss: matches reference formula on small tensors; gradients finite; reduction modes; `torch.compile` smoke; AMP fp16 autocast smoke on CUDA if available (skip otherwise). Focal with gamma=0 equals CE. Poly with epsilon=0 equals CE. Tversky with α=β=0.5 equals Dice.
+Each layer: shape, finite output and grads for every parameter, no in-place input mutation, state_dict/deepcopy round trip, eval determinism and batch independence, float64, CPU bf16 autocast, bad-argument `ValueError`. Equivalences: RepVGG fused == eval, CDC θ=0 == conv, PDC `to_conv2d` exact, DeformConv == torchvision, NA full window == global attention, GCN == dense formula, MLA cache == full causal pass, SplineActivation init == base. Integration: a model mixing layers trains with `Trainer`, passes `smoke_test`/`grad_check`/`overfit_one_batch`/`summary`, and reloads from checkpoint.
 
 ---
 

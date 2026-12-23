@@ -7,7 +7,7 @@ from typing import Any
 
 from torchmine._console import set_verbosity as set_verbosity
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 _LAZY = {
     "Trainer": "torchmine.train.trainer",

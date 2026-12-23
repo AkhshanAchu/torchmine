@@ -41,7 +41,7 @@ pytest -q            # CPU-only, < 2 minutes
 ruff check . && ruff format --check .
 ```
 
-Full documentation is hosted at **[akhshanachu.github.io/torchmine](https://akhshanachu.github.io/torchmine/)**; the Markdown sources live in [`docs/`](https://github.com/AkhshanAchu/torchmine/tree/main/docs/): [training](https://github.com/AkhshanAchu/torchmine/blob/main/docs/training.md), [checks](https://github.com/AkhshanAchu/torchmine/blob/main/docs/checks.md), [inspection](https://github.com/AkhshanAchu/torchmine/blob/main/docs/inspection.md), [data](https://github.com/AkhshanAchu/torchmine/blob/main/docs/data.md), [losses](https://github.com/AkhshanAchu/torchmine/blob/main/docs/losses.md), [activations](https://github.com/AkhshanAchu/torchmine/blob/main/docs/activations.md), [visualization](https://github.com/AkhshanAchu/torchmine/blob/main/docs/visualization.md), [utilities](https://github.com/AkhshanAchu/torchmine/blob/main/docs/utilities.md), [FAQ](https://github.com/AkhshanAchu/torchmine/blob/main/docs/faq.md). Runnable examples (CPU, synthetic data, under a minute each) are in [`examples/`](https://github.com/AkhshanAchu/torchmine/tree/main/examples/).
+Full documentation is hosted at **[akhshanachu.github.io/torchmine](https://akhshanachu.github.io/torchmine/)**; the Markdown sources live in [`docs/`](https://github.com/AkhshanAchu/torchmine/tree/main/docs/): [training](https://github.com/AkhshanAchu/torchmine/blob/main/docs/training.md), [checks](https://github.com/AkhshanAchu/torchmine/blob/main/docs/checks.md), [inspection](https://github.com/AkhshanAchu/torchmine/blob/main/docs/inspection.md), [data](https://github.com/AkhshanAchu/torchmine/blob/main/docs/data.md), [losses](https://github.com/AkhshanAchu/torchmine/blob/main/docs/losses.md), [activations](https://github.com/AkhshanAchu/torchmine/blob/main/docs/activations.md), [layers](https://github.com/AkhshanAchu/torchmine/blob/main/docs/layers.md), [visualization](https://github.com/AkhshanAchu/torchmine/blob/main/docs/visualization.md), [utilities](https://github.com/AkhshanAchu/torchmine/blob/main/docs/utilities.md), [FAQ](https://github.com/AkhshanAchu/torchmine/blob/main/docs/faq.md). Runnable examples (CPU, synthetic data, under a minute each) are in [`examples/`](https://github.com/AkhshanAchu/torchmine/tree/main/examples/).
 
 ---
 
@@ -51,7 +51,7 @@ Full documentation is hosted at **[akhshanachu.github.io/torchmine](https://akhs
 3. [Checks (before training)](#checks)
 4. [Inspection (after training)](#inspection)
 5. [Data](#data)
-6. [Losses and activations](#losses-and-activations)
+6. [Losses, activations and layers](#losses-activations-and-layers)
 7. [Visualization and reports](#visualization-and-reports)
 8. [Utilities](#utilities)
 9. [Run folder layout](#run-folder-layout)
@@ -227,7 +227,7 @@ dl = tm.data.text_loader(ds, tokenizer=tok, max_len="p95", batch_size=32)
 
 ---
 
-## Losses and activations
+## Losses, activations and layers
 
 All are `nn.Module` with a matching function in `tm.nn.functional`.
 
@@ -245,7 +245,25 @@ All are `nn.Module` with a matching function in `tm.nn.functional`.
 | `SupConLoss`, `InfoNCELoss`, `SigmoidContrastiveLoss` | contrastive / metric learning |
 | `ArcFace`, `CosFace` | margin heads for embedding classification |
 
-**Activations** (`tm.nn`): `SwiGLU`, `GeGLU`, `ReGLU`, `SquaredReLU`, `StarReLU`, `Snake`. Built-in torch activations are not duplicated.
+**Activations** (`tm.nn`): `SwiGLU`, `GeGLU`, `ReGLU`, `SquaredReLU`, `StarReLU`, `Snake`, plus learnable `SplineActivation` (trainable B-spline curve, starts equal to SiLU/GELU/...) and `RationalActivation` (Padé unit). Built-in torch activations are not duplicated.
+
+**Layers** (`tm.nn`): research building blocks in pure PyTorch, CPU-safe and autocast-safe, with argument and shape validation.
+
+| Family | Layers |
+|---|---|
+| Kolmogorov–Arnold | `KANLinear`, `KAN`, `ChebyKANLinear`, `LegendreKANLinear`, `WavKANLinear` |
+| Efficient convs | `DepthwiseSeparableConv2d`, `GhostConv2d`, `PartialConv2d`, `MixConv2d`, `LargeKernelConv2d`, `OctaveConv2d`, `WSConv2d` |
+| Difference / reparam convs | `CDConv2d`, `PixelDifferenceConv2d`, `RepVGGBlock` (fuse with `.reparameterize()`) |
+| Dynamic convs | `DeformConv2d` (DCNv1/v2), `CondConv2d`, `DynamicConv2d`, `ODConv2d`, `Involution2d` |
+| Attention gates | `SEBlock`, `ECA`, `CoordAttention`, `SimAM`, `TripletAttention`, `PolarizedSelfAttention`, `GlobalContextBlock` |
+| Attention / mixing | `NeighborhoodAttention2d`, `AxialAttention2d`, `CrissCrossAttention`, `FocalModulation`, `CrossCovarianceAttention`, `ExternalAttention`, `MultiHeadLatentAttention`, `MixerBlock`, `GMLPBlock`, `MixtureOfExperts` |
+| Fourier | `SpectralConv1d`, `SpectralConv2d`, `FNOBlock2d`, `AFNO2d`, `GlobalFilter2d`, `FFC2d` |
+| Graph | `GCNConv`, `GATConv`, `EdgeConv` |
+| Recurrent | `ConvLSTM`, `ConvGRU`, `RecurrentConv2d`, `RecurrentResidualBlock` |
+
+```python
+head = torch.nn.Sequential(tm.nn.KANLinear(64, 32), tm.nn.SplineActivation(), tm.nn.KANLinear(32, 10))
+```
 
 ---
 
