@@ -49,6 +49,9 @@ dev = [
 [tool.hatch.build.targets.wheel]
 packages = ["torchmine"]
 
+[tool.hatch.build.targets.sdist]
+exclude = ["CLAUDE.md"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py39"
