@@ -71,7 +71,7 @@ class GlobalContextBlock(nn.Module):
         _check.expect_input(self, x, 4, self.channels)
         n, c = x.shape[:2]
         attn = torch.softmax(self.key(x).view(n, 1, -1), dim=-1)
-        ctx = torch.bmm(x.view(n, c, -1), attn.transpose(1, 2)).view(n, c, 1, 1)
+        ctx = torch.bmm(x.reshape(n, c, -1), attn.transpose(1, 2)).view(n, c, 1, 1)
         return x + self.transform(ctx)
 
 

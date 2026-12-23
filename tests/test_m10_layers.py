@@ -318,6 +318,44 @@ def test_layer_bf16_autocast_cpu(name):
     assert all(torch.isfinite(o.float()).all() for o in out)
 
 
+@pytest.mark.parametrize("name", IDS)
+def test_layer_memory_layout_independent(name):
+    layer, args, _ = _build(name)
+    if not (len(args) == 1 and isinstance(args[0], torch.Tensor)):
+        return
+    layer.eval()
+    x = args[0]
+    variants = [x.transpose(-1, -2).contiguous().transpose(-1, -2)]
+    if x.dim() == 4:
+        variants.append(x.contiguous(memory_format=torch.channels_last))
+    with torch.no_grad():
+        ref = _tensors(layer(x))
+        for v in variants:
+            for a, b in zip(ref, _tensors(layer(v))):
+                assert torch.allclose(a, b, atol=1e-5)
+
+
+@pytest.mark.parametrize("name", IDS)
+def test_layer_inference_mode_and_frozen(name):
+    layer, args, _ = _build(name)
+    layer.eval()
+    with torch.inference_mode():
+        assert all(torch.isfinite(o).all() for o in _tensors(layer(*args)))
+    tm.freeze(layer)
+    assert all(not o.requires_grad for o in _tensors(layer(*_clone_args(args))))
+
+
+def test_moe_unused_experts_get_zero_grad_not_none():
+    moe = tnn.MixtureOfExperts(8, num_experts=16, top_k=1, hidden=8)
+    moe(torch.randn(2, 8)).sum().backward()
+    assert all(p.grad is not None for p in moe.parameters())
+    model = nn.Sequential(
+        nn.Linear(4, 8), tnn.MixtureOfExperts(8, 16, 1, hidden=8), nn.Linear(8, 3)
+    )
+    batch = (torch.randn(2, 4), torch.tensor([0, 2]))
+    assert tm.grad_check(model, batch, nn.CrossEntropyLoss(), device="cpu", verbose=False).ok
+
+
 def test_wrong_inputs_raise_clear_errors():
     with pytest.raises(ValueError, match="channels"):
         tnn.SEBlock(8)(torch.randn(2, 4, 5, 5))

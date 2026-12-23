@@ -63,8 +63,6 @@ class MixtureOfExperts(nn.Module):
         for e, expert in enumerate(self.experts):
             hit = idx == e
             rows = hit.any(-1).nonzero(as_tuple=True)[0]
-            if rows.numel() == 0:
-                continue
             gate = (w * hit).sum(-1)[rows].unsqueeze(-1)
             out.index_add_(0, rows, (expert(tokens[rows]) * gate).to(out.dtype))
         load = F.one_hot(idx, self.num_experts).float().sum(1).mean(0) / self.top_k
