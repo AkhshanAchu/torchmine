@@ -100,6 +100,17 @@ CASES = {
         lambda: img(),
         (2, 6, 4, 4),
     ),
+    "DynamicSnakeConv2d_x": (
+        lambda: tnn.DynamicSnakeConv2d(8, 6, 5, "x"),
+        lambda: img(8, 7, 9),
+        (2, 6, 7, 9),
+    ),
+    "DynamicSnakeConv2d_y": (
+        lambda: tnn.DynamicSnakeConv2d(8, 6, 3, "y", extend_scope=2.0, bias=False),
+        lambda: img(),
+        (2, 6, 8, 8),
+    ),
+    "DynamicSnakeBlock": (lambda: tnn.DynamicSnakeBlock(8, 12, 5), lambda: img(), (2, 12, 8, 8)),
     "SEBlock": (lambda: tnn.SEBlock(8), lambda: img(), (2, 8, 8, 8)),
     "ECA": (lambda: tnn.ECA(8), lambda: img(), (2, 8, 8, 8)),
     "GlobalContextBlock": (lambda: tnn.GlobalContextBlock(8, 4), lambda: img(), (2, 8, 8, 8)),
@@ -405,6 +416,10 @@ def test_wrong_inputs_raise_clear_errors():
         lambda: tnn.DynamicConv2d(4, 4, temperature=0),
         lambda: tnn.Involution2d(12, group_channels=5),
         lambda: tnn.DeformConv2d(6, 4, offset_groups=4),
+        lambda: tnn.DynamicSnakeConv2d(4, 4, kernel_size=4),
+        lambda: tnn.DynamicSnakeConv2d(4, 4, kernel_size=1),
+        lambda: tnn.DynamicSnakeConv2d(4, 4, morph="z"),
+        lambda: tnn.DynamicSnakeConv2d(4, 4, extend_scope=0),
         lambda: tnn.ECA(8, kernel_size=2),
         lambda: tnn.PolarizedSelfAttention(4, "both"),
         lambda: tnn.AxialAttention2d(10, 4),
@@ -989,3 +1004,100 @@ def test_octave_tiny_input_raises_clear_error():
         tnn.OctaveConv2d(8, 8, alpha_in=0.0)(torch.randn(2, 8, 1, 9))
     odd = tnn.OctaveConv2d(8, 8, alpha_in=0.0)(torch.randn(2, 8, 7, 7))
     assert odd[0].shape == (2, 4, 7, 7) and odd[1].shape == (2, 4, 3, 3)
+
+
+# ---- dynamic snake convolution ----------------------------------------------------------
+
+
+def test_snake_offsets_accumulate_from_center():
+    raw = torch.tensor([1.0, 2.0, 99.0, 3.0, 4.0]).view(1, 5, 1, 1)
+    out = tnn.layers.snake_conv.snake_offsets(raw).flatten()
+    assert out.tolist() == [3.0, 2.0, 0.0, 3.0, 7.0]
+
+
+@pytest.mark.parametrize("morph", ["x", "y"])
+def test_snake_zero_offsets_is_straight_conv(morph):
+    torch.manual_seed(0)
+    layer = tnn.DynamicSnakeConv2d(3, 4, 5, morph)
+    x = torch.randn(2, 3, 7, 9)
+    if morph == "x":
+        ref = TF.conv2d(x, layer.weight.unsqueeze(2), layer.bias, padding=(0, 2))
+    else:
+        ref = TF.conv2d(x, layer.weight.unsqueeze(3), layer.bias, padding=(2, 0))
+    assert torch.allclose(layer(x), ref, atol=1e-5)
+    assert torch.allclose(layer.offsets(x), torch.zeros(2, 5, 7, 9))
+
+
+def test_snake_bent_kernel_matches_manual_sampling():
+    torch.manual_seed(0)
+    k, c = 5, 2
+    layer = tnn.DynamicSnakeConv2d(2, 3, k, "x", extend_scope=1 / math.tanh(1.0), bias=False)
+    with torch.no_grad():
+        layer.offset_bn.bias.fill_(1.0)
+    layer.eval()
+    x = torch.randn(1, 2, 6, 8)
+    xp = TF.pad(x, (c, c, 0, c))
+    ref = torch.zeros(1, 3, 6, 8)
+    for t in range(k):
+        d = t - c
+        tap = xp[:, :, abs(d) : abs(d) + 6, c + d : c + d + 8]
+        ref += torch.einsum("oc,nchw->nohw", layer.weight[:, :, t], tap)
+    assert torch.allclose(layer(x), ref, atol=1e-4)
+
+
+def test_snake_offsets_learn_and_block_is_usable():
+    torch.manual_seed(0)
+    layer = tnn.DynamicSnakeConv2d(3, 4, 5, "y")
+    x = torch.randn(2, 3, 8, 8)
+    layer(x).square().mean().backward()
+    assert layer.offset_conv.weight.grad.abs().sum() > 0
+    block = tnn.DynamicSnakeBlock(3, 8)
+    batch = (torch.randn(4, 3, 8, 8), torch.randint(0, 2, (4,)))
+    model = nn.Sequential(block, nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(8, 2))
+    assert tm.smoke_test(model, batch, nn.CrossEntropyLoss(), device="cpu", verbose=False).ok
+    assert tm.grad_check(model, batch, nn.CrossEntropyLoss(), device="cpu", verbose=False).ok
+
+
+# ---- devices and half precision ---------------------------------------------------------
+
+
+def test_rational_is_finite_in_fp16_for_large_inputs():
+    act = tnn.RationalActivation("gelu").half()
+    x = torch.tensor([-60.0, -20.0, 0.5, 20.0, 60.0], dtype=torch.float16)
+    y = act(x)
+    assert y.dtype == torch.float16 and torch.isfinite(y).all()
+    ref = tnn.RationalActivation("gelu")(x.float())
+    assert torch.allclose(y.float(), ref, rtol=1e-2, atol=1e-2)
+
+
+def _accelerator():
+    if torch.cuda.is_available():
+        return "cuda"
+    if getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        return "mps"
+    return None
+
+
+@pytest.mark.skipif(_accelerator() is None, reason="no CUDA/MPS device")
+@pytest.mark.parametrize("name", IDS)
+def test_layer_on_accelerator_matches_cpu(name):
+    dev = _accelerator()
+    layer, args, _ = _build(name)
+    layer.eval()
+
+    def move(a):
+        if isinstance(a, torch.Tensor):
+            return a.to(dev)
+        return tuple(t.to(dev) for t in a)
+
+    with torch.no_grad():
+        ref = _tensors(layer(*args))
+        out = _tensors(layer.to(dev)(*(move(a) for a in args)))
+    for r, o in zip(ref, out):
+        assert o.device.type == dev
+        assert torch.allclose(r, o.cpu(), atol=1e-3, rtol=1e-3)
+    layer.train()
+    loss = sum(o.float().square().mean() for o in _tensors(layer(*(move(a) for a in args))))
+    if loss.requires_grad:
+        loss.backward()
+        assert all(p.grad is None or p.grad.device.type == dev for p in layer.parameters())

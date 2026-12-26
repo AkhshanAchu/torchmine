@@ -256,7 +256,7 @@ All are `nn.Module` with a matching function in `tm.nn.functional`.
 | Kolmogorov–Arnold | `KANLinear`, `KAN`, `ChebyKANLinear`, `LegendreKANLinear`, `WavKANLinear` |
 | Efficient convs | `DepthwiseSeparableConv2d`, `GhostConv2d`, `PartialConv2d`, `MixConv2d`, `LargeKernelConv2d`, `OctaveConv2d`, `WSConv2d` |
 | Difference / reparam convs | `CDConv2d`, `PixelDifferenceConv2d`, `RepVGGBlock` (fuse with `.reparameterize()`) |
-| Dynamic convs | `DeformConv2d` (DCNv1/v2), `CondConv2d`, `DynamicConv2d`, `ODConv2d`, `Involution2d` |
+| Dynamic convs | `DeformConv2d` (DCNv1/v2), `DynamicSnakeConv2d`, `DynamicSnakeBlock`, `CondConv2d`, `DynamicConv2d`, `ODConv2d`, `Involution2d` |
 | Attention gates | `SEBlock`, `ECA`, `CoordAttention`, `SimAM`, `TripletAttention`, `PolarizedSelfAttention`, `GlobalContextBlock` |
 | Attention / mixing | `NeighborhoodAttention2d`, `AxialAttention2d`, `CrissCrossAttention`, `FocalModulation`, `CrossCovarianceAttention`, `ExternalAttention`, `MultiHeadLatentAttention`, `MixerBlock`, `GMLPBlock`, `MixtureOfExperts` |
 | Fourier | `SpectralConv1d`, `SpectralConv2d`, `FNOBlock2d`, `AFNO2d`, `GlobalFilter2d`, `FFC2d` |

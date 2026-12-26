@@ -15,6 +15,7 @@ Research layers as plain `nn.Module` building blocks. Import them from `tm.nn` (
 - `kernel_size` must be odd. Padding is always "same", so stride 1 keeps `H, W` and stride 2 gives `ceil(H/2), ceil(W/2)`.
 - Bad arguments or a wrong input shape raise a `ValueError` naming the layer, the expected shape and what you passed.
 - No layer modifies its input in place.
+- Layers are device-agnostic: move them with `.to("cuda")` / `.to("mps")` like any module. Tensors created inside `forward` take the input's device, and half-precision-sensitive math (FFTs, the rational activation) runs in float32 internally. The test suite compares every layer's GPU output against its CPU output whenever a GPU is present.
 
 ```python
 import torch, torchmine as tm
@@ -341,6 +342,51 @@ A conv whose sampling points move per pixel by learned offsets, so it can follow
 **Watch out:** memory is `k²×` the input. On CUDA, torchvision's kernel is faster.
 
 **Paper:** Dai et al., *Deformable ConvNets*, ICCV 2017; Zhu et al., *DCNv2*, CVPR 2019.
+
+### DynamicSnakeConv2d
+
+```python
+tm.nn.DynamicSnakeConv2d(in_channels, out_channels, kernel_size=9, morph="x", extend_scope=1.0,
+                         bias=True)
+```
+
+A 1-D kernel whose taps form a chain that can bend, so it can follow thin, curvy structures like vessels, roads, cracks and cell boundaries. Each tap's sideways shift is the running sum of the learned offsets from the center outward, so the kernel stays one connected "snake" instead of scattering like a deformable conv. Offsets start at zero, so training begins as a plain straight kernel.
+
+| Parameter | Meaning |
+|---|---|
+| `kernel_size` | Number of taps in the snake (odd, ≥ 3). The paper uses 9. |
+| `morph` | `"x"`: the chain runs horizontally and bends up and down. `"y"`: it runs vertically and bends left and right. |
+| `extend_scope` | Maximum shift per tap in pixels (offsets pass through `tanh`, then are scaled by this). |
+
+**Input → output:** `(N, in, H, W)` → `(N, out, H, W)`.
+
+**Extra method:** `offsets(x)` returns the cumulative per-tap shifts `(N, kernel_size, H, W)`, useful for visualizing how the snake bends.
+
+```python
+seg = torch.nn.Sequential(
+    tm.nn.DynamicSnakeConv2d(1, 16, morph="x"),
+    torch.nn.GroupNorm(4, 16),
+    torch.nn.ReLU(),
+)
+```
+
+**Watch out:** memory is `kernel_size×` the input (all taps are sampled), and the layer has no norm or activation inside, so add your own. With zero offsets it equals a plain `1×K` (`"x"`) or `K×1` (`"y"`) conv; this is tested, along with an exact check of the bending.
+
+**Paper:** Qi et al., *Dynamic Snake Convolution based on Topological Geometric Constraints for Tubular Structure Segmentation*, ICCV 2023.
+
+### DynamicSnakeBlock
+
+```python
+tm.nn.DynamicSnakeBlock(in_channels, out_channels, kernel_size=9, extend_scope=1.0)
+```
+
+The DSCNet building block: a standard 3×3 conv, a horizontal snake and a vertical snake run in parallel. Their outputs are concatenated, then fused by a 1×1 conv, GroupNorm and ReLU. Use it as a drop-in replacement for the double-conv blocks in a U-Net when segmenting tubular structures.
+
+**Input → output:** `(N, in, H, W)` → `(N, out, H, W)`.
+
+```python
+encoder_stage = tm.nn.DynamicSnakeBlock(32, 64)
+```
 
 ### CondConv2d
 
@@ -884,6 +930,7 @@ The R2U-Net block: a 1×1 projection, two `RecurrentConv2d` layers and a residua
 | Large or global receptive field | `LargeKernelConv2d`, `FFC2d`, `GlobalFilter2d`, `AxialAttention2d` |
 | Cheap attention add-on | `ECA`, `SEBlock`, `SimAM`, `CoordAttention` |
 | Shapes that bend or deform | `DeformConv2d` |
+| Thin curvy structures (vessels, roads, cracks) | `DynamicSnakeConv2d`, `DynamicSnakeBlock` |
 | Edges and texture | `PixelDifferenceConv2d`, `CDConv2d` |
 | PDEs and physical fields | `SpectralConv2d`, `FNOBlock2d`, `AFNO2d` |
 | Small interpretable models | `KAN`, `KANLinear`, `ChebyKANLinear` |

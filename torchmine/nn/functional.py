@@ -481,14 +481,16 @@ def snake(x: Tensor, alpha: Tensor | float = 1.0) -> Tensor:
 
 def rational(x: Tensor, numerator: Tensor, denominator: Tensor) -> Tensor:
     """Safe Padé activation (Molina et al. 2020): Σaₖxᵏ / (1 + Σₖ≥₁|bₖ||x|ᵏ)."""
+    dtype = x.dtype
+    x = x.float() if dtype in (torch.float16, torch.bfloat16) else x
     num = torch.zeros_like(x)
-    for a in reversed(numerator.unbind(-1)):
+    for a in reversed(numerator.to(x.dtype).unbind(-1)):
         num = num * x + a
     ax = x.abs()
     den = torch.zeros_like(x)
-    for b in reversed(denominator.abs().unbind(-1)):
+    for b in reversed(denominator.to(x.dtype).abs().unbind(-1)):
         den = (den + b) * ax
-    return num / (1 + den)
+    return (num / (1 + den)).to(dtype)
 
 
 def spline_activation(

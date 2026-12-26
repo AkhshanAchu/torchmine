@@ -30,20 +30,18 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    # Official Python images: runner images drop EOL Pythons (3.9), the Docker images don't.
+    container: python:${{ matrix.python-version }}-slim
     strategy:
       fail-fast: false
       matrix:
-        # Oldest supported Python (gets an older torch) and a current one.
-        python-version: ["3.9", "3.12"]
+        # Oldest supported Python (resolves an older torch) and a current one.
+        python-version: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
       - name: Install CPU torch
-        run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+        run: pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - name: Install torchmine with dev extras
-        run: pip install -e ".[dev]"
+        run: pip install --no-cache-dir -e ".[dev]"
       - run: python -c "import torch, torchmine; print(torch.__version__, torchmine.__version__)"
       - run: pytest -q

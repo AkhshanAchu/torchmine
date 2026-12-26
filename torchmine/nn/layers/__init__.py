@@ -58,6 +58,7 @@ from torchmine.nn.layers.recurrent import (
     RecurrentResidualBlock,
 )
 from torchmine.nn.layers.reparam import RepVGGBlock
+from torchmine.nn.layers.snake_conv import DynamicSnakeBlock, DynamicSnakeConv2d
 
 __all__ = [
     "AFNO2d",
@@ -75,6 +76,8 @@ __all__ = [
     "DeformConv2d",
     "DepthwiseSeparableConv2d",
     "DynamicConv2d",
+    "DynamicSnakeBlock",
+    "DynamicSnakeConv2d",
     "ECA",
     "EdgeConv",
     "ExternalAttention",
