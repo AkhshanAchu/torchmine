@@ -19,7 +19,7 @@ def test_public_api_resolves():
     for name in PUBLIC:
         assert getattr(tm, name) is not None, name
     assert callable(tm.inspect) and callable(tm.report)
-    assert tm.__version__ == "0.2.0"
+    assert tm.__version__ == "0.3.0"
 
 
 def test_import_is_lazy():

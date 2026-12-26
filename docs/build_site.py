@@ -213,7 +213,7 @@ def build() -> Path:
     nav: list = []
     sections.append(
         '<section id="start"><h1>torchmine</h1><p class="lede">A supporter for plain PyTorch '
-        "training. Not a framework. Reference for version 0.2.0.</p>"
+        "training. Not a framework. Reference for version 0.3.0.</p>"
         + start_page(nav)
         + "</section>"
     )
