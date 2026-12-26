@@ -14,6 +14,25 @@ from torchmine.nn.layers import _check
 FFCInput = Union[Tensor, tuple[Tensor, Tensor]]
 
 
+class _ContiguousGrad(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x: Tensor) -> Tensor:
+        return x.view_as(x)
+
+    @staticmethod
+    def backward(ctx, grad: Tensor) -> Tensor:
+        return grad.contiguous()
+
+
+def _irfft(x: Tensor, **kwargs) -> Tensor:
+    # torch<=2.8 CPU MKL rejects zero-stride grads (e.g. from .sum()) in FFT backward
+    return _ContiguousGrad.apply(torch.fft.irfft(x, **kwargs))
+
+
+def _irfft2(x: Tensor, **kwargs) -> Tensor:
+    return _ContiguousGrad.apply(torch.fft.irfft2(x, **kwargs))
+
+
 def _cplx(shape: tuple[int, ...], scale: float) -> nn.Parameter:
     return nn.Parameter(scale * torch.randn(*shape, 2))
 
@@ -37,7 +56,7 @@ class SpectralConv1d(nn.Module):
         w = torch.view_as_complex(self.weight.float())[..., :m]
         out = xf.new_zeros(x.shape[0], self.out_channels, xf.shape[-1])
         out[..., :m] = torch.einsum("bim,iom->bom", xf[..., :m], w)
-        return torch.fft.irfft(out, n=length, norm="ortho").to(dtype)
+        return _irfft(out, n=length, norm="ortho").to(dtype)
 
 
 class SpectralConv2d(nn.Module):
@@ -66,7 +85,7 @@ class SpectralConv2d(nn.Module):
         out[..., :m1, :m2] = torch.einsum("bixy,ioxy->boxy", xf[..., :m1, :m2], wp)
         if h - m1 >= m1:
             out[..., h - m1 :, :m2] = torch.einsum("bixy,ioxy->boxy", xf[..., h - m1 :, :m2], wn)
-        return torch.fft.irfft2(out, s=(h, w), norm="ortho").to(dtype)
+        return _irfft2(out, s=(h, w), norm="ortho").to(dtype)
 
 
 class FNOBlock2d(nn.Module):
@@ -147,7 +166,7 @@ class AFNO2d(nn.Module):
         out = torch.zeros_like(xf)
         out[:, :, :keep] = mixed
         out = out.reshape(n, h, wf, c)
-        y = torch.fft.irfft2(out, s=(h, w), dim=(1, 2), norm="ortho")
+        y = _irfft2(out, s=(h, w), dim=(1, 2), norm="ortho")
         return (y.permute(0, 3, 1, 2) + x.float()).to(dtype)
 
 
@@ -170,7 +189,7 @@ class GlobalFilter2d(nn.Module):
             )
         dtype = x.dtype
         xf = torch.fft.rfft2(x.float(), norm="ortho") * torch.view_as_complex(self.weight.float())
-        return torch.fft.irfft2(xf, s=self.size, norm="ortho").to(dtype)
+        return _irfft2(xf, s=self.size, norm="ortho").to(dtype)
 
 
 class FourierUnit(nn.Module):
@@ -191,7 +210,7 @@ class FourierUnit(nn.Module):
         z = torch.cat([xf.real, xf.imag], dim=1)
         z = F.relu(self.bn(self.conv(z.to(self.conv.weight.dtype)))).float()
         re, im = z.chunk(2, dim=1)
-        return torch.fft.irfft2(torch.complex(re, im), s=(h, w), norm="ortho").to(dtype)
+        return _irfft2(torch.complex(re, im), s=(h, w), norm="ortho").to(dtype)
 
 
 class _SpectralTransform(nn.Module):

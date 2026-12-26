@@ -33,6 +33,8 @@ pip install torchmine            # core: torch, numpy, tqdm
 pip install torchmine[all]       # + rich, tensorboard, matplotlib, pynvml, torchvision, pillow
 ```
 
+Requires Python 3.10+ and PyTorch 2.1+ (CPU, CUDA or MPS). CI tests on the latest Python with the latest PyTorch.
+
 Optional extras: `[rich]`, `[tb]`, `[plots]`, `[vision]`, `[gpu]`. Every feature that needs an extra degrades gracefully with a one-line message if it is missing.
 
 From source:

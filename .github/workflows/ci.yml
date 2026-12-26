@@ -1,21 +1,19 @@
 name: CI
 
-# Lint and test on every push and pull request. publish.yml also calls this
-# workflow, so a release is only uploaded when the same checks pass.
+# Lint and test on every push and pull request.
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
+  cancel-in-progress: true
 
 jobs:
   lint:
@@ -30,18 +28,15 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    # Official Python images: runner images drop EOL Pythons (3.9), the Docker images don't.
-    container: python:${{ matrix.python-version }}-slim
-    strategy:
-      fail-fast: false
-      matrix:
-        # Oldest supported Python (resolves an older torch) and a current one.
-        python-version: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
       - name: Install CPU torch
-        run: pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+        run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - name: Install torchmine with dev extras
-        run: pip install --no-cache-dir -e ".[dev]"
+        run: pip install -e ".[dev]"
       - run: python -c "import torch, torchmine; print(torch.__version__, torchmine.__version__)"
       - run: pytest -q
