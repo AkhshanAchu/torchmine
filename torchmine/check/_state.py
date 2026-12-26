@@ -5,7 +5,7 @@ from __future__ import annotations
 import contextlib
 import copy
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, Callable
 
 import torch
 import torch.nn as nn
@@ -39,3 +39,12 @@ def shapes(obj: Any) -> Any:
     if isinstance(obj, (list, tuple)):
         return [shapes(v) for v in obj]
     return type(obj).__name__
+
+
+def bind(fn: Callable, **kw: Any) -> Callable:
+    """Hook wrapper that forwards fixed keyword arguments."""
+
+    def hook(*args):
+        return fn(*args, **kw)
+
+    return hook

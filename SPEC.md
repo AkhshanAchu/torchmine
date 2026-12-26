@@ -76,6 +76,9 @@ torchmine/
     loader.py            loader_speed
     batch_size.py        find_batch_size
     summary.py           summary
+    shapes.py            check_shapes
+    profile.py           profile
+    equivalence.py       compare_models
   inspection/            (named `inspection`, not `inspect`, so the subpackage can't shadow tm.inspect())
     report.py            inspect()
     weights.py           weight_stats, update_ratio
@@ -219,6 +222,9 @@ All take `verbose=True` and return `CheckResult`. None mutate the model permanen
 - `check_leakage(*datasets, method="hash")`: hash each sample (images: 8x8 average hash of the tensor/file + exact md5 of bytes if files; text: normalized-string md5; tensors: md5 of bytes). Report counts of overlaps per pair, plus example indices. Limit with `max_samples`.
 - `loader_speed(dl, model=None, batches=20)`: time `next()` on loader vs forward+backward time. If data_time > 0.3·total → warn with suggested `num_workers`, `pin_memory`, `persistent_workers`, and if images, "decode at lower resolution / cache".
 - `find_batch_size(model, dataset_or_input_shape, loss_fn=None, start=2, max_bs=4096, margin=0.1, amp=False) -> int`: double until OOM, then binary search; run full forward+backward(+optimizer step with temp Adam for memory realism); `torch.cuda.empty_cache()` between tries; final = floor(found·(1−margin)) rounded down to a multiple of 8 when ≥ 8. CPU/MPS: warn and return a heuristic. Print what was chosen and why.
+- `check_shapes(model, batch, loss_fn=None, depth=None)`: forward pre/post hooks on every module record input and output shapes. On an exception the deepest module still running is the failing layer; a layer-specific hint (Linear in_features, conv channels/rank/kernel size, BatchNorm features/batch 1, LayerNorm shape, Embedding range) is preferred, else `translate_error`. Errors outside any module are reported as "in Model.forward after `<last layer>`". With `loss_fn`, the loss is evaluated and silent broadcasting warnings turn into `warn`. Train mode, no grad, state restored.
+- `profile(model, batch, loss_fn=None, steps=5, warmup=2, depth=None, sort="self_time", top=20, ops=True) -> ProfileResult`: hook timers per module (synchronizing CUDA/MPS) give inclusive and self time, calls, output MB and on CUDA the allocated-memory delta; hook bookkeeping is charged to the child, not the parent. Without `loss_fn`: eval + no grad; with it: train mode, forward + backward, backward total reported. `ops=True` runs `torch.profiler` once and lists the top `aten::` ops by self time. `bottleneck` ignores pure containers.
+- `compare_models(a, b, batch, rtol=1e-4, atol=1e-5, layers=True)`: both models in eval mode under no grad, inputs moved to each model's device and cast to its float dtype; nested outputs compared in float64 (max abs/rel diff, mismatch %, top-1 agreement for 2D logits). On a mismatch, reruns with hooks and names the first module (matched by name and shape, execution order) whose output differs.
 - `doctor(model, train_dl, loss_fn, val_dl=None, test_dl=None, optimizer=None, quick=False)`: summary (short), smoke_test, grad_check, check_init, overfit_one_batch (skip when quick), loader_speed, check_leakage (datasets from loaders), class balance via `describe` if labels available. Ends with ✅/⚠️/❌ table and overall verdict.
 
 ### 3.1 `summary`
@@ -346,7 +352,7 @@ Each layer: shape, finite output and grads for every parameter, no in-place inpu
 Trainer, Tracker, History, Callback, EarlyStopping, ModelCheckpoint
 schedulers, plot_lr
 summary, doctor, smoke_test, overfit_one_batch, grad_check, check_init,
-check_leakage, loader_speed, find_batch_size
+check_leakage, loader_speed, find_batch_size, check_shapes, profile, compare_models
 inspect, weight_stats, dead_neurons, spectral, overfit_report, calibration,
 gradcam, embeddings, evaluate
 data            (module)

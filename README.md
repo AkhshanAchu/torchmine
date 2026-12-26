@@ -147,6 +147,9 @@ runs all of these:
 | `tm.loader_speed(dl, model=None)` | data loading slower than compute |
 | `tm.find_batch_size(model, dataset_or_shape)` | largest batch that fits VRAM, minus a 10% margin |
 | `tm.check_init(model, batch)` | activation std collapsing or exploding through depth |
+| `tm.check_shapes(model, batch, loss_fn=None)` | layer-by-layer input → output shape trace that names the layer where a shape breaks |
+| `tm.profile(model, batch, loss_fn=None)` | time and memory per layer, the bottleneck layer and the top ops (torch.profiler) |
+| `tm.compare_models(a, b, batch)` | whether two models compute the same function (after refactoring, `reparameterize()`, fp16/quantization, ported weights) and the first layer that differs |
 
 ### Model summary
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import math
 import tempfile
 
@@ -55,7 +56,9 @@ def train_cnn() -> None:
         tr = tm.Trainer(model, opt, nn.CrossEntropyLoss(), device="cpu", run_dir=runs)
         tr.fit(dl, dl, epochs=5)
     model.eval()
+    before = copy.deepcopy(model)
     model.features[0].reparameterize()
+    assert tm.compare_models(before, model, torch.randn(4, 3, 16, 16)).ok
     tm.summary(model, (3, 16, 16))
 
 
