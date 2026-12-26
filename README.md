@@ -1,5 +1,7 @@
 # torchmine
 
+[![CI](https://github.com/AkhshanAchu/torchmine/actions/workflows/ci.yml/badge.svg)](https://github.com/AkhshanAchu/torchmine/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/torchmine)](https://pypi.org/project/torchmine/)
+
 **A supporter for plain PyTorch training. Not a framework.**
 
 📖 **Documentation: [akhshanachu.github.io/torchmine](https://akhshanachu.github.io/torchmine/)**

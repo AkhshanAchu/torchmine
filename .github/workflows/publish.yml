@@ -1,0 +1,57 @@
+name: Publish to PyPI
+
+# Release by bumping the version in pyproject.toml and torchmine/__init__.py,
+# committing, then pushing a matching tag:  git tag v0.3.0 && git push origin v0.3.0
+# Uses PyPI trusted publishing (no token): the PyPI project must list this repo,
+# workflow file publish.yml and environment "pypi" as a trusted publisher.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Tag must match package version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          init=$(python -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('torchmine/__init__.py').read()).group(1))")
+          echo "tag=$tag pyproject=$pkg __init__=$init"
+          if [ "$tag" != "$pkg" ] || [ "$tag" != "$init" ]; then
+            echo "::error::Tag v$tag does not match pyproject ($pkg) / __version__ ($init)"
+            exit 1
+          fi
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: [checks, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/torchmine/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
